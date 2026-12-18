@@ -45,15 +45,30 @@ p{margin:0 0 1.1em}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-.topline{background:var(--night);color:var(--night-muted)}
-.topline .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
-.topline a{color:var(--night-ink)}
-.topline .label{font-size:10px}
-
-header.site{position:absolute;left:0;right:0;z-index:20;color:#fff;transition:background .4s,color .4s}
-header.site.fixed{position:fixed;top:0;background:rgba(246,243,238,.96);color:var(--ink);backdrop-filter:saturate(1.2) blur(6px);box-shadow:0 1px 0 var(--line)}
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:92px;transition:height .4s}
-header.site.fixed .wrap{height:70px}
+.topline .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:11px;padding-bottom:11px;border-bottom:1px solid rgba(255,255,255,.16);transition:border-color .35s}
+.topline .label{font-size:10px;opacity:.85}
+.topline a{border-bottom:1px solid transparent;transition:border-color .3s}
+.topline a:hover{border-bottom-color:currentColor}
+header.site{position:fixed;top:0;left:0;right:0;z-index:20;color:var(--ink);transition:transform .45s cubic-bezier(.2,.7,.2,1),color .35s}
+header.site::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(246,243,238,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);transition:opacity .35s}
+header.site.nav-top{color:#fff}
+header.site.nav-top::before{opacity:0}
+header.site:not(.nav-top) .topline .wrap{border-bottom-color:var(--line)}
+header.site.nav-hidden{transform:translateY(-100%)}
+header.site .bar{display:flex;align-items:center;justify-content:space-between;height:84px;transition:height .35s}
+header.site:not(.nav-top) .bar{height:68px}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes hin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+  @keyframes hfade{from{opacity:0}to{opacity:1}}
+  @keyframes hzoom{from{transform:scale(1.08)}to{transform:none}}
+  .hero .wrap > *{animation:hin 1.2s cubic-bezier(.2,.7,.2,1) backwards}
+  .hero .wrap > :nth-child(1){animation-delay:.25s}
+  .hero .wrap > :nth-child(2){animation-delay:.45s}
+  .hero .wrap > :nth-child(3){animation-delay:.65s}
+  .hero .photo{animation:hzoom 2.6s cubic-bezier(.2,.7,.2,1) backwards}
+  header.site{animation:hfade 1.2s ease .1s backwards}
+}
+@media (prefers-reduced-motion:reduce){header.site{transition:none}}
 .brand{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:.02em}
 .brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.38em;text-transform:uppercase;margin-top:2px;opacity:.75}
 nav.main{display:flex;gap:34px;align-items:center}
@@ -154,6 +169,9 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
   .press .pgroup{align-items:center}
   .press .pgroup + .pgroup{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}
   .press .logos{width:100%;gap:8px 20px}
+  .topline .label{font-size:9px;letter-spacing:.14em}
+  header.site .bar{height:68px}
+  header.site:not(.nav-top) .bar{height:60px}
 }
 .close-menu{display:none}
 nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--pad);background:none;border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
@@ -161,15 +179,14 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 </head>
 <body>
 
-<div class="topline">
-  <div class="wrap">
-    <span class="label">A Maktub ehf. project</span>
-    <span class="label"><a href="https://maktub.is" target="_blank" rel="noopener">See our other projects</a> &nbsp;·&nbsp; <a href="https://maktub.is" target="_blank" rel="noopener">ATLAS PRO</a></span>
+<header class="site nav-top" id="top">
+  <div class="topline">
+    <div class="wrap">
+      <span class="label">A Maktub Ltd. project</span>
+      <span class="label"><a href="https://maktub.is" target="_blank" rel="noopener">See our other projects</a></span>
+    </div>
   </div>
-</div>
-
-<header class="site" id="top">
-  <div class="wrap">
+  <div class="wrap bar">
     <a href="#" class="brand">Lovers of the North<small>Iceland</small></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
     <nav class="main" id="mainnav" aria-label="Main">
@@ -369,13 +386,25 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 
 <script>
 (function(){
-  var h=document.querySelector('header.site'), top=document.querySelector('.topline');
-  function onScroll(){ var lim=(top?top.offsetHeight:0)+40; if(window.scrollY>lim){h.classList.add('fixed')}else{h.classList.remove('fixed')} }
-  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var h=document.querySelector('header.site'), y=window.scrollY, tk=false, menuOpen=false;
+  function atTop(){h.classList.toggle('nav-top',window.scrollY<40)}
+  atTop();
+  window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var n=window.scrollY,d=n-y;atTop();if(menuOpen||n<80||d<-6){h.classList.remove('nav-hidden')}else if(d>6){h.classList.add('nav-hidden')}if(Math.abs(d)>6)y=n;tk=false})},{passive:true});
+  h.addEventListener('focusin',function(){h.classList.remove('nav-hidden')});
   var nav=document.getElementById('mainnav'), btn=document.querySelector('.menu-btn'), close=document.querySelector('.close-menu');
-  btn.addEventListener('click',function(){nav.classList.add('open');btn.setAttribute('aria-expanded','true')});
-  close.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')});
-  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+  function setMenu(o){menuOpen=o;nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');document.documentElement.style.overflow=o?'hidden':''}
+  btn.addEventListener('click',function(){setMenu(true)});
+  close.addEventListener('click',function(){setMenu(false)});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
+  if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var px=[].slice.call(document.querySelectorAll('.photo img')), pk=false;
+    px.forEach(function(im){im.style.willChange='transform'});
+    function upd(){pk=false;var vh=window.innerHeight;px.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
+      if(im.closest('.hero')){var q=Math.min(Math.max(window.scrollY/vh,0),1);im.style.transform='translateY('+(q*10).toFixed(2)+'%) scale('+(1.02+q*0.1).toFixed(3)+')';return}
+      var p=(vh-r.top)/(vh+r.height);im.style.transform='translateY('+((0.5-p)*10).toFixed(2)+'%) scale(1.15)'})}
+    window.addEventListener('scroll',function(){if(!pk){pk=true;requestAnimationFrame(upd)}},{passive:true});
+    window.addEventListener('resize',upd);upd();
+  }
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
