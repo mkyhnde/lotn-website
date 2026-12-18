@@ -123,7 +123,7 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 /* press */
 .press .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
 .press .logos{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,72px);align-items:center}
-.press img{height:104px;width:auto;filter:grayscale(1);opacity:.75;transition:opacity .3s}
+.press img{height:150px;width:auto;filter:grayscale(1) contrast(1.15);opacity:.9;transition:opacity .3s}
 .press a:hover img{opacity:1}
 
 /* closing */
@@ -160,7 +160,8 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
   .why ol{grid-template-columns:1fr}
   footer .cols{grid-template-columns:1fr}
   .press .wrap{justify-content:center;text-align:center}
-  .press img{height:76px}
+  .press .logos{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;justify-items:center;width:100%}
+  .press img{height:118px}
 }
 .close-menu{display:none}
 nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--pad);background:none;border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
