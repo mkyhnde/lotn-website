@@ -65,15 +65,11 @@ header.site:not(.nav-top) .bar{height:68px}
   .hero .wrap > :nth-child(1){animation-delay:.25s}
   .hero .wrap > :nth-child(2){animation-delay:.45s}
   .hero .wrap > :nth-child(3){animation-delay:.65s}
+  .hero .wrap > :nth-child(4){animation-delay:.85s}
   .hero .photo{animation:hzoom 2.6s cubic-bezier(.2,.7,.2,1) backwards}
   header.site{animation:hfade 1.2s ease .1s backwards}
 }
 @media (prefers-reduced-motion:reduce){header.site{transition:none}}
-.retreat{background:var(--night);color:var(--night-ink);text-align:center;padding:clamp(64px,8vw,112px) 0}
-.retreat .intro-line{font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.6vw,22px);color:var(--night-muted);margin:0 0 18px}
-.retreat h2{font-size:clamp(40px,5.2vw,76px);margin:0}
-.retreat p.sub{max-width:46ch;margin:26px auto 34px;color:var(--night-muted);font-size:15px}
-.retreat .link{color:var(--night-ink)}
 .brand{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:.02em}
 .brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.38em;text-transform:uppercase;margin-top:2px;opacity:.75}
 nav.main{display:flex;gap:34px;align-items:center}
@@ -89,6 +85,7 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .hero h1,.hero .sub,.hero .label{text-shadow:0 1px 24px rgba(0,0,0,.35)}
 .hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,8vh,96px)}
 .hero h1{font-size:clamp(38px, 4.8vw, 72px);max-width:17ch}
+.hero .intro-line{font-family:var(--serif);font-style:italic;font-size:clamp(19px,1.7vw,24px);margin:0 0 14px;opacity:.92;text-shadow:0 1px 24px rgba(0,0,0,.35)}
 .hero .sub{margin:26px 0 38px;max-width:44ch;font-size:15px;letter-spacing:.04em;opacity:.92}
 .hero .meta{position:absolute;right:var(--pad);bottom:clamp(48px,8vh,96px);z-index:2;text-align:right;opacity:.85}
 
@@ -175,6 +172,7 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
   .press .pgroup + .pgroup{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}
   .press .logos{width:100%;gap:8px 20px}
   .topline .label{font-size:9px;letter-spacing:.14em}
+  .hero::before{background:linear-gradient(to bottom, rgba(15,14,12,.35) 0%, rgba(15,14,12,0) 16%, rgba(15,14,12,.5) 40%, rgba(15,14,12,.85) 100%)}
   header.site .bar{height:68px}
   header.site:not(.nav-top) .bar{height:60px}
 }
@@ -208,18 +206,10 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 <section class="hero">
   <div class="photo"><img src="https://images-pw.pixieset.com/elementfield/1zY4646/NR-03240-5a485cac-2500.jpg" alt="Couple on the coast in Iceland at sunset" fetchpriority="high"></div>
   <div class="wrap">
-    <h1>We care about your Iceland elopement <em>more than a stranger should</em></h1>
-    <p class="sub">Full service elopement planner and photographer duo, based in Iceland</p>
-    <a href="https://loversofthenorth.is/contact/" class="btn light">Free consultation</a>
-  </div>
-</section>
-
-<section class="retreat">
-  <div class="wrap reveal">
     <p class="intro-line">Introducing a new kind of elopement</p>
-    <h2>Elopement Retreats</h2>
-    <p class="sub">Come with us on a journey. Several days of adventure across Iceland, planned around the two of you. Our first signature retreats are in the making.</p>
-    <a class="link label" href="https://loversofthenorth.is/contact/">Be the first to hear about them <span aria-hidden="true">→</span></a>
+    <h1>Elopement Retreats <em>in Iceland</em></h1>
+    <p class="sub">Come with us on a journey. Several days of adventure, planned around the two of you by a planner and photographer duo based in Iceland.</p>
+    <a href="https://loversofthenorth.is/contact/" class="btn light">Free consultation</a>
   </div>
 </section>
 
