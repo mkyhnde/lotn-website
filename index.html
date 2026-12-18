@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Iceland Adventure Elopement Photographer &amp; Planner | Lovers of the North</title>
+<meta name="description" content="We design and photograph unique elopement experiences for couples who want to celebrate love in Iceland’s most breathtaking locations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6f3ee; --paper-2:#efebe4; --ink:#1c1b19; --ink-2:#3a3833; --muted:#6f6a62; --line:#d9d3c9;
+  --night:#1a1917; --night-ink:#ebe6de; --night-muted:#a8a197;
+  --serif:'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --sans:'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --pad:clamp(22px, 5vw, 72px);
+  --section:clamp(88px, 12vw, 176px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300;font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.label{font-family:var(--sans);font-weight:400;font-size:11px;letter-spacing:.32em;text-transform:uppercase}
+.serif{font-family:var(--serif);font-weight:300;letter-spacing:-.005em}
+h1,h2,h3{font-family:var(--serif);font-weight:300;margin:0;line-height:1.08}
+h2{font-size:clamp(38px, 4.6vw, 64px)}
+h2 em, h1 em{font-style:italic}
+p{margin:0 0 1.1em}
+.muted{color:var(--muted)}
+.link{display:inline-flex;gap:14px;align-items:center;padding-bottom:6px;border-bottom:1px solid currentColor;transition:opacity .3s}
+.link:hover{opacity:.6}
+.btn{display:inline-block;padding:17px 34px;border:1px solid currentColor;transition:background .35s,color .35s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.light:hover{background:var(--paper);color:var(--ink)}
+.photo{position:relative;overflow:hidden;background:var(--paper-2)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.caption{margin-top:14px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+/* top line */
+.topline{background:var(--night);color:var(--night-muted)}
+.topline .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
+.topline a{color:var(--night-ink)}
+.topline .label{font-size:10px}
+
+/* header */
+header.site{position:absolute;left:0;right:0;z-index:20;color:#fff;transition:background .4s,color .4s}
+header.site.fixed{position:fixed;top:0;background:rgba(246,243,238,.96);color:var(--ink);backdrop-filter:saturate(1.2) blur(6px);box-shadow:0 1px 0 var(--line)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:92px;transition:height .4s}
+header.site.fixed .wrap{height:70px}
+.brand{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:.02em}
+.brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.38em;text-transform:uppercase;margin-top:2px;opacity:.75}
+nav.main{display:flex;gap:34px;align-items:center}
+nav.main a{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;transition:opacity .3s}
+nav.main a:hover{opacity:.6}
+nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
+.menu-btn{display:none;background:none;border:0;color:inherit;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;padding:14px 0;cursor:pointer}
+
+/* hero */
+.hero{position:relative;height:100svh;min-height:620px;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
+.hero .photo{position:absolute;inset:0}
+.hero .photo img{object-position:62% 50%}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to bottom, rgba(15,14,12,.35) 0%, rgba(15,14,12,0) 28%, rgba(15,14,12,0) 52%, rgba(15,14,12,.55) 100%)}
+.hero .wrap{position:relative;z-index:2;width:100%;padding-bottom:clamp(48px,8vh,96px)}
+.hero h1{font-size:clamp(44px, 6.4vw, 96px);max-width:15ch}
+.hero .sub{margin:26px 0 38px;max-width:44ch;font-size:15px;letter-spacing:.04em;opacity:.92}
+.hero .meta{position:absolute;right:var(--pad);bottom:clamp(48px,8vh,96px);z-index:2;text-align:right;opacity:.85}
+
+/* split sections */
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
+.sec{padding:var(--section) 0}
+.intro .photo{grid-column:1 / span 6;aspect-ratio:4/5}
+.intro .text{grid-column:8 / span 4}
+.quote-big{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(34px,3.6vw,52px);line-height:1.12;margin:22px 0 34px}
+.courage .text{grid-column:2 / span 4;order:1}
+.courage .photo{grid-column:7 / span 6;aspect-ratio:3/2;order:2}
+.courage h2{margin:22px 0 34px}
+.courage .lead{font-family:var(--serif);font-size:24px;line-height:1.4;font-weight:400;margin-top:8px}
+
+/* about */
+.about{background:var(--paper-2)}
+.about .photo{grid-column:1 / span 5;aspect-ratio:4/5}
+.about .text{grid-column:7 / span 5}
+.about h2{margin:22px 0 10px}
+.about .role{margin-bottom:30px}
+
+/* helicopter */
+.heli{position:relative;min-height:92svh;display:flex;align-items:center;color:#fff;overflow:hidden}
+.heli .photo{position:absolute;inset:0}
+.heli::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(15,14,12,.38)}
+.heli .wrap{position:relative;z-index:2;width:100%}
+.heli .inner{max-width:560px}
+.heli h2{margin:22px 0 28px}
+.heli h3{font-size:28px;font-style:italic;margin-bottom:18px}
+
+/* testimonial */
+.testi .photo{grid-column:7 / span 6;aspect-ratio:3/2}
+.testi .text{grid-column:1 / span 5;order:-1}
+.testi blockquote{margin:24px 0 26px;font-family:var(--serif);font-size:clamp(22px,2vw,28px);line-height:1.45;font-weight:300}
+.stars{letter-spacing:.3em;font-size:12px;color:var(--muted)}
+
+/* why */
+.why{background:var(--night);color:var(--night-ink)}
+.why .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(56px,7vw,96px)}
+.why .head h2{grid-column:1 / span 6}
+.why .head p{grid-column:8 / span 4;color:var(--night-muted);align-self:end;margin:0}
+.why ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,64px)}
+.why li{border-top:1px solid #3a3733;padding:28px 0 44px}
+.why .num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--night-muted)}
+.why h3{font-size:26px;margin:10px 0 14px}
+.why li p{color:var(--night-muted);font-size:15px;margin:0}
+.why .cta{margin-top:30px}
+
+/* press */
+.press .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
+.press .logos{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,72px);align-items:center}
+.press img{height:64px;width:auto;filter:grayscale(1);opacity:.7;transition:opacity .3s}
+.press a:hover img{opacity:1}
+
+/* closing */
+.closing .photo{grid-column:1 / span 7;aspect-ratio:3/2}
+.closing .text{grid-column:9 / span 4}
+.closing blockquote{margin:22px 0 18px;font-family:var(--serif);font-size:22px;line-height:1.5;font-weight:300}
+.connect{text-align:center;border-top:1px solid var(--line)}
+.connect h2{margin:22px auto 26px;max-width:16ch}
+.connect p{max-width:60ch;margin:0 auto 40px;color:var(--ink-2)}
+.connect .actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
+
+/* footer */
+footer{background:var(--night);color:var(--night-muted);padding:clamp(64px,8vw,104px) 0 36px;font-size:14px}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:40px}
+footer .brand{color:var(--night-ink);font-size:30px}
+footer h4{margin:0 0 18px;font-weight:400;font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--night-ink)}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+footer a:hover{color:var(--night-ink)}
+footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+
+@media (max-width:980px){
+  nav.main{display:none}
+  .menu-btn{display:block}
+  nav.main.open{display:flex;position:fixed;inset:0;background:var(--paper);color:var(--ink);flex-direction:column;justify-content:center;gap:28px;z-index:30}
+  nav.main.open a{font-size:13px}
+  .split{grid-template-columns:1fr;gap:40px}
+  .split > *{grid-column:1 / -1 !important;order:0 !important}
+  .why .head{grid-template-columns:1fr}.why .head>*{grid-column:1/-1 !important}
+  .why ol{grid-template-columns:1fr 1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  .hero .meta{display:none}
+}
+@media (max-width:620px){
+  .why ol{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr}
+  .press .wrap{justify-content:center;text-align:center}
+  .press img{height:52px}
+}
+.close-menu{display:none}
+nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--pad);background:none;border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="topline">
+  <div class="wrap">
+    <span class="label">A Maktub ehf. project</span>
+    <span class="label"><a href="https://maktub.is" target="_blank" rel="noopener">See our other projects</a> &nbsp;·&nbsp; <a href="https://maktub.is" target="_blank" rel="noopener">ATLAS PRO</a></span>
+  </div>
+</div>
+
+<header class="site" id="top">
+  <div class="wrap">
+    <a href="#" class="brand">Lovers of the North<small>Iceland</small></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
+    <nav class="main" id="mainnav" aria-label="Main">
+      <button class="close-menu" aria-label="Close menu">Close</button>
+      <a href="https://loversofthenorth.is/about/">About</a>
+      <a href="https://loversofthenorth.is/elopement-photographer-iceland/">Iceland Elopements</a>
+      <a href="https://loversofthenorth.is/helicopter-elopements-in-iceland/">Helicopter Elopements</a>
+      <a href="https://loversofthenorth.is/blog/">Journal</a>
+      <a href="https://loversofthenorth.is/contact/" class="inquire">Inquire</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="photo"><img src="https://images-pw.pixieset.com/elementfield/1zY4646/NR-03240-5a485cac-2500.jpg" alt="Couple on the coast in Iceland at sunset" fetchpriority="high"></div>
+  <div class="wrap">
+    <p class="label">Andreea &amp; Matthias · Iceland</p>
+    <h1>We care about your Iceland elopement <em>more than a stranger should</em></h1>
+    <p class="sub">Full service elopement planner and photographer duo, based in Iceland</p>
+    <a href="https://loversofthenorth.is/elopement-photographer-iceland/" class="btn light">Free consultation</a>
+  </div>
+  <div class="meta label">64°N · 21°W</div>
+</section>
+
+<section class="sec intro">
+  <div class="wrap split">
+    <figure class="photo reveal" style="margin:0"><img src="https://images-pw.pixieset.com/site/BK8Mjk/pZyxZzo/KA-04605_2-d8c95fe6-2500.jpg" alt="Couple on a black sand beach in South Iceland at dusk" loading="lazy"></figure>
+    <div class="text reveal">
+      <p class="label muted">In their words</p>
+      <p class="quote-big">“The best days of our lives”</p>
+      <p>A couple wrote this to us after their elopement. We read it out loud to each other and yes, we both got a bit teary.</p>
+      <p>Because that's what we hope for every time. That years from now, you open your gallery and you're right back there.</p>
+      <p>Those are the memories we want you to have. The ones you'll love looking back on most.</p>
+      <p class="serif" style="font-size:22px;font-style:italic;margin-top:30px">Magic dwells in each beginning.<br>We'd love to be part of yours.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec courage" style="padding-top:0">
+  <div class="wrap split">
+    <div class="text reveal">
+      <p class="label muted">Your way</p>
+      <h2>Getting married your way <em>takes courage</em></h2>
+      <p>You've already done the hard part. You've chosen what feels true to you over what's expected.</p>
+      <p>Then the questions start. Where should we go? When is the best time? How do we make it legal? And what if the weather changes everything?</p>
+      <p>Fair questions. They just shouldn't be yours to carry.</p>
+      <p>We're a photographer and planner duo based in Reykjavík. Andreea has been photographing for almost 20 years. Matthias is a private pilot who plans every route, every timeline and every backup. Together we handle the locations, paperwork, officiant and vendors and we plan every elopement like it's our own (because we really do care).</p>
+      <p class="lead">You keep the excitement. We'll take care of everything else.</p>
+      <p style="margin-top:34px"><a class="link label" href="https://loversofthenorth.is/contact/">Let us take care of your Iceland elopement <span aria-hidden="true">→</span></a></p>
+    </div>
+    <figure class="photo reveal" style="margin:0"><img src="https://images-pw.pixieset.com/site/BK8Mjk/rQnma0e/LON03466-deb9edc2-2500.jpg" alt="Couple embracing among purple lupines with mountains behind them in Iceland" loading="lazy"></figure>
+  </div>
+</section>
+
+<section class="sec about">
+  <div class="wrap split">
+    <figure class="photo reveal" style="margin:0"><img src="https://images-pw.pixieset.com/elementfield/OWoRdWk/TheLoversOfTheNorth-4-7c5356d2-2500.jpg" alt="Andreea and Matthias in Iceland" loading="lazy"></figure>
+    <div class="text reveal">
+      <p class="label muted">Hæ</p>
+      <h2>We're Andreea <em>&amp;</em> Matthias</h2>
+      <p class="label muted role">Husband &amp; wife duo, professional planner and photographer</p>
+      <p>Just like you, we believe that life’s greatest treasures aren’t things, they’re moments. The kind that take your breath away and stay with you forever. We are hopeless dreamers and love a little adventure in every day and we definitely love helicopter rides over Iceland!</p>
+      <p style="margin-top:34px"><a class="link label" href="https://loversofthenorth.is/about/">Meet us <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="heli">
+  <div class="photo"><img src="https://images-pw.pixieset.com/site/BK8Mjk/8DzdWd/wedding-helicopter-mountaintop-snow-0f4201f0-2500.JPG" alt="A married couple standing next to a helicopter on a snowy mountaintop" loading="lazy"></div>
+  <div class="wrap">
+    <div class="inner reveal">
+      <p class="label">We're your helicopter elopement experts</p>
+      <h2>Your vows, <em>high above Iceland</em></h2>
+      <h3>An experience reserved for the few</h3>
+      <p>Matthias background in aviation has led us to specialize in crafting truly one-of-a-kind helicopter elopement packages.</p>
+      <p>Say <em>I do</em> in remote locations accessible only by helicopter and go on an adventure that stays with you long after the day has passed.</p>
+      <p style="margin-top:30px"><a class="link label" href="https://loversofthenorth.is/helicopter-elopements-in-iceland/">Explore packages <span aria-hidden="true">→</span></a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec testi">
+  <div class="wrap split">
+    <figure class="photo reveal" style="margin:0"><img src="https://images-pw.pixieset.com/site/BK8Mjk/Q40oKn0/JJ-98_2-46303501-2500.jpg" alt="Bride and groom in windswept grass in front of a black wooden church in Iceland" loading="lazy"></figure>
+    <div class="text reveal">
+      <p class="label muted">From the bottom of our hearts: an absolute recommendation!</p>
+      <blockquote>“After our first video call with the two of them, it became immediately clear: they were the ones we wanted by our side. The connection was instant, and it just felt right.</blockquote>
+      <p>Andreea captured our most beautiful moments with so much heart and gifted us unforgettable memories. But not only that, both of them supported us with everything related to documents, an officiant, the location, and accommodation. We could reach out to them anytime and always felt completely taken care of. Thank you for everything, you made our day even more special.”</p>
+      <p class="label" style="margin-top:26px">Jeanette &amp; Julian <span class="stars" aria-label="Five stars">★★★★★</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec why">
+  <div class="wrap">
+    <div class="head">
+      <h2 class="reveal">Why eloping with us <em>is different</em></h2>
+    </div>
+    <ol>
+      <li class="reveal"><span class="num">01</span><h3>A planner and photographer, two in one</h3><p>Most couples hire a planner, a photographer and someone for the paperwork separately. With us it's one team. Matthias plans, Andreea photographs and nothing gets lost in between.</p></li>
+      <li class="reveal"><span class="num">02</span><h3>Local knowledge</h3><p>We live in Iceland all year round, and exploring its wildest corners is what we do for fun. You get real local knowledge: where to go and when to be there so it's just the two of you.</p></li>
+      <li class="reveal"><span class="num">03</span><h3>Experts in adventure and helicopter elopements</h3><p>Almost 20 years behind the camera and a private pilot planning your route.</p></li>
+      <li class="reveal"><span class="num">04</span><h3>Your own elopement planning portal</h3><p>We built a portal just for our couples. Your timeline, locations and every detail of your elopement in one place, so you always know what's happening and can simply enjoy the build-up.</p></li>
+      <li class="reveal"><span class="num">05</span><h3>Trusted vendors, handpicked</h3><p>Officiant, hair &amp; makeup, flowers, a cozy place to stay. We connect you with local people we know and trust, so you don't waste weeks searching.</p></li>
+      <li class="reveal"><span class="num">06</span><h3>Unlimited communication</h3><p>Before, during and after your trip, we're one message away. Questions, nerves, last-minute ideas, just send them.</p></li>
+      <li class="reveal"><span class="num">07</span><h3>Drone photography included</h3><p>Some places are only fully understood from above. Your story, and the vastness around it, from the ground and from the sky (weather &amp; location permitting)</p></li>
+      <li class="reveal"><span class="num">08</span><h3>Hand-selected photos, beautifully delivered</h3><p>We go through every image ourselves and keep only the ones that really tell your story. Each one is edited and gently retouched so it still looks like that day, then delivered in a beautiful online gallery you can share with your family and come back to for years.</p></li>
+      <li class="reveal"><span class="num">09</span><h3>Support with the paperwork</h3><p>Marrying legally in Iceland? We guide you through every document and deadline, step by step.</p></li>
+    </ol>
+    <p class="cta"><a class="link label" href="https://loversofthenorth.is/elopement-photographer-iceland/">See our packages <span aria-hidden="true">→</span></a></p>
+  </div>
+</section>
+
+<section class="sec press" style="padding:clamp(56px,7vw,96px) 0">
+  <div class="wrap">
+    <p class="label muted">As seen on</p>
+    <div class="logos">
+      <a href="https://europeanelopementguide.com/intimate-autumn-elopement-at-lake-kleifarvatn-in-iceland/" target="_blank" rel="noopener"><img src="https://images-pw.pixieset.com/site/BK8Mjk/3aMjyd/2-d7472055-1000.png" alt="European Elopement Guide" loading="lazy"></a>
+      <img src="https://images-pw.pixieset.com/site/BK8Mjk/ZDV7Zy/1-155ff4e3-500.png" alt="Badge" loading="lazy">
+      <img src="https://images-pw.pixieset.com/site/BK8Mjk/0P3mvx/3-092a7ed8-1000.png" alt="Leave No Trace and Aware Photographer" loading="lazy">
+      <img src="https://images-pw.pixieset.com/site/BK8Mjk/3aMjQ3/4-e789bab4-500.png" alt="Zauber des Nordens" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="sec closing" style="padding-top:0">
+  <div class="wrap split">
+    <figure class="reveal" style="margin:0;grid-column:1 / span 7">
+      <div class="photo" style="aspect-ratio:3/2"><img src="https://images-pw.pixieset.com/elementfield/qye9xop/MW_IcelandElopement-7-d45d57b4-2500.jpg" alt="Bride standing in front of Kirkjufell" loading="lazy"></div>
+      <figcaption class="caption label">Kirkjufell</figcaption>
+    </figure>
+    <div class="text reveal">
+      <p class="label muted">Lea &amp; Daniel</p>
+      <h2 style="font-size:clamp(32px,3.2vw,46px)">“They took care <em>of everything”</em></h2>
+      <blockquote>From the very first email, we knew we were in the best hands. Andreea and her husband handled every single detail. We ABSOLUTELY loved the helicopter flight! They even made sure we had champagne waiting after we said our vows. We felt completely taken care of, so we could focus on each other and the moment. It was the most effortless and memorable experience we’ve ever had.</blockquote>
+      <p class="stars" aria-label="Five stars">★★★★★</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec connect">
+  <div class="wrap reveal">
+    <p class="label muted">Let's connect</p>
+    <h2>You found us, and that’s <em>already a beginning</em></h2>
+    <p>You might have this dream of eloping in Iceland but no idea where to start… well, you found us, and that’s already a beginning. Don’t worry we’re here to help you find the perfect locations, the best time, trusted vendors and everything else to make your day unforgettable. We’re so happy you’re here and can’t wait to hear from you, see your ideas and create a once-in-a-lifetime experience together.</p>
+    <div class="actions">
+      <a class="btn" href="https://loversofthenorth.is/contact/">Inquire</a>
+      <a class="btn" href="https://calendly.com/loversofthenorth/letsconnect" target="_blank" rel="noopener">Book a call</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brand">Lovers of the North</div>
+        <p style="margin-top:16px;max-width:32ch">Full service elopement planner and photographer duo, based in Iceland.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="https://loversofthenorth.is/about/">About</a></li>
+          <li><a href="https://loversofthenorth.is/elopement-photographer-iceland/">Iceland Elopements</a></li>
+          <li><a href="https://loversofthenorth.is/helicopter-elopements-in-iceland/">Helicopter Elopements</a></li>
+          <li><a href="https://loversofthenorth.is/blog/">Journal</a></li>
+          <li><a href="https://loversofthenorth.is/heiraten_in_island/">Heiraten in Island</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/theloversofthenorth" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61579218240004" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://pin.it/1NB57QsSO" target="_blank" rel="noopener">Pinterest</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:hello@loversofthenorth.is">hello@loversofthenorth.is</a></li>
+          <li><a href="tel:+3547684636">+354 768 4636</a></li>
+          <li><a href="https://calendly.com/loversofthenorth/letsconnect" target="_blank" rel="noopener">Book a call</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Lovers of the North by Maktub ehf. · Kt. 460325-0130 · VAT 156252 · <a href="https://maktub.is" target="_blank" rel="noopener">maktub.is</a></span>
+      <span>Licensed day tour provider · No. 2026-073</span>
+      <span>64°N · 21°W · Kjalarnes</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var h=document.querySelector('header.site'), top=document.querySelector('.topline');
+  function onScroll(){ var lim=(top?top.offsetHeight:0)+40; if(window.scrollY>lim){h.classList.add('fixed')}else{h.classList.remove('fixed')} }
+  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
+  var nav=document.getElementById('mainnav'), btn=document.querySelector('.menu-btn'), close=document.querySelector('.close-menu');
+  btn.addEventListener('click',function(){nav.classList.add('open');btn.setAttribute('aria-expanded','true')});
+  close.addEventListener('click',function(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false')});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open')})});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+    document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
+  } else { document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in')}); }
+})();
+</script>
+</body>
+</html>
