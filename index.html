@@ -121,9 +121,11 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .why .cta{margin-top:30px}
 
 /* press */
-.press .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:28px}
-.press .logos{display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,72px);align-items:center}
-.press img{height:150px;width:auto;filter:grayscale(1) contrast(1.15);opacity:.9;transition:opacity .3s}
+.press .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
+.press .pgroup{display:flex;flex-direction:column;gap:18px}
+.press .pgroup + .pgroup{border-left:1px solid var(--line);padding-left:clamp(32px,6vw,96px)}
+.press .logos{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:center}
+.press img{height:130px;width:auto;filter:grayscale(1) contrast(1.15);opacity:.9;transition:opacity .3s}
 .press a:hover img{opacity:1}
 
 /* closing */
@@ -159,9 +161,11 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
 @media (max-width:620px){
   .why ol{grid-template-columns:1fr}
   footer .cols{grid-template-columns:1fr}
-  .press .wrap{justify-content:center;text-align:center}
+  .press .wrap{grid-template-columns:1fr;text-align:center}
+  .press .pgroup{align-items:center}
+  .press .pgroup + .pgroup{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}
   .press .logos{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;justify-items:center;width:100%}
-  .press img{height:118px}
+  .press img{height:112px}
 }
 .close-menu{display:none}
 nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--pad);background:none;border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
@@ -204,12 +208,19 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 
 <section class="sec press" style="padding:clamp(44px,5vw,72px) 0;border-bottom:1px solid var(--line)">
   <div class="wrap">
-    <p class="label muted">As seen on</p>
-    <div class="logos">
-      <a href="https://europeanelopementguide.com/intimate-autumn-elopement-at-lake-kleifarvatn-in-iceland/" target="_blank" rel="noopener"><img src="https://images-pw.pixieset.com/site/BK8Mjk/3aMjyd/2-d7472055-1000.png" alt="European Elopement Guide" loading="lazy"></a>
-      <img src="https://images-pw.pixieset.com/site/BK8Mjk/ZDV7Zy/1-155ff4e3-500.png" alt="Badge" loading="lazy">
-      <img src="https://images-pw.pixieset.com/site/BK8Mjk/0P3mvx/3-092a7ed8-1000.png" alt="Leave No Trace and Aware Photographer" loading="lazy">
-      <img src="https://images-pw.pixieset.com/site/BK8Mjk/3aMjQ3/4-e789bab4-500.png" alt="Zauber des Nordens" loading="lazy">
+    <div class="pgroup">
+      <p class="label muted">As seen on</p>
+      <div class="logos">
+        <a href="https://europeanelopementguide.com/intimate-autumn-elopement-at-lake-kleifarvatn-in-iceland/" target="_blank" rel="noopener"><img src="https://images-pw.pixieset.com/site/BK8Mjk/3aMjyd/2-d7472055-1000.png" alt="Featured on European Elopement Guide" loading="lazy"></a>
+        <img src="https://images-pw.pixieset.com/site/BK8Mjk/3aMjQ3/4-e789bab4-500.png" alt="Zauber des Nordens magazine" loading="lazy">
+      </div>
+    </div>
+    <div class="pgroup">
+      <p class="label muted">Trained &amp; committed</p>
+      <div class="logos">
+        <img src="https://images-pw.pixieset.com/site/BK8Mjk/ZDV7Zy/1-155ff4e3-500.png" alt="Thrive Graduate, The Business of Unconventional Weddings and Elopements" loading="lazy">
+        <img src="https://images-pw.pixieset.com/site/BK8Mjk/0P3mvx/3-092a7ed8-1000.png" alt="Leave No Trace Aware Photographer" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
