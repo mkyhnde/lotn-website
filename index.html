@@ -69,6 +69,11 @@ header.site:not(.nav-top) .bar{height:68px}
   header.site{animation:hfade 1.2s ease .1s backwards}
 }
 @media (prefers-reduced-motion:reduce){header.site{transition:none}}
+.retreat{background:var(--night);color:var(--night-ink);text-align:center;padding:clamp(64px,8vw,112px) 0}
+.retreat .intro-line{font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.6vw,22px);color:var(--night-muted);margin:0 0 18px}
+.retreat h2{font-size:clamp(40px,5.2vw,76px);margin:0}
+.retreat p.sub{max-width:46ch;margin:26px auto 34px;color:var(--night-muted);font-size:15px}
+.retreat .link{color:var(--night-ink)}
 .brand{font-family:var(--serif);font-size:24px;font-weight:400;letter-spacing:.02em}
 .brand small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.38em;text-transform:uppercase;margin-top:2px;opacity:.75}
 nav.main{display:flex;gap:34px;align-items:center}
@@ -206,6 +211,15 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
     <h1>We care about your Iceland elopement <em>more than a stranger should</em></h1>
     <p class="sub">Full service elopement planner and photographer duo, based in Iceland</p>
     <a href="https://loversofthenorth.is/contact/" class="btn light">Free consultation</a>
+  </div>
+</section>
+
+<section class="retreat">
+  <div class="wrap reveal">
+    <p class="intro-line">Introducing a new kind of elopement</p>
+    <h2>Elopement Retreats</h2>
+    <p class="sub">Come with us on a journey. Several days of adventure across Iceland, planned around the two of you. Our first signature retreats are in the making.</p>
+    <a class="link label" href="https://loversofthenorth.is/contact/">Be the first to hear about them <span aria-hidden="true">→</span></a>
   </div>
 </section>
 
