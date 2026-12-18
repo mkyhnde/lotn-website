@@ -45,13 +45,11 @@ p{margin:0 0 1.1em}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 
-/* top line */
 .topline{background:var(--night);color:var(--night-muted)}
 .topline .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:38px;flex-wrap:wrap;padding-top:6px;padding-bottom:6px}
 .topline a{color:var(--night-ink)}
 .topline .label{font-size:10px}
 
-/* header */
 header.site{position:absolute;left:0;right:0;z-index:20;color:#fff;transition:background .4s,color .4s}
 header.site.fixed{position:fixed;top:0;background:rgba(246,243,238,.96);color:var(--ink);backdrop-filter:saturate(1.2) blur(6px);box-shadow:0 1px 0 var(--line)}
 header.site .wrap{display:flex;align-items:center;justify-content:space-between;height:92px;transition:height .4s}
@@ -64,7 +62,6 @@ nav.main a:hover{opacity:.6}
 nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .menu-btn{display:none;background:none;border:0;color:inherit;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;padding:14px 0;cursor:pointer}
 
-/* hero */
 .hero{position:relative;height:100svh;min-height:620px;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
 .hero .photo{position:absolute;inset:0}
 .hero .photo img{object-position:62% 50%}
@@ -75,7 +72,6 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .hero .sub{margin:26px 0 38px;max-width:44ch;font-size:15px;letter-spacing:.04em;opacity:.92}
 .hero .meta{position:absolute;right:var(--pad);bottom:clamp(48px,8vh,96px);z-index:2;text-align:right;opacity:.85}
 
-/* split sections */
 .split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;align-items:center}
 .sec{padding:var(--section) 0}
 .intro .photo{grid-column:1 / span 6;aspect-ratio:4/5}
@@ -86,14 +82,12 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .courage h2{margin:22px 0 34px}
 .courage .lead{font-family:var(--serif);font-size:24px;line-height:1.4;font-weight:400;margin-top:8px}
 
-/* about */
 .about{background:var(--paper-2)}
 .about .photo{grid-column:1 / span 5;aspect-ratio:4/5}
 .about .text{grid-column:7 / span 5}
 .about h2{margin:22px 0 10px}
 .about .role{margin-bottom:30px}
 
-/* helicopter */
 .heli{position:relative;min-height:92svh;display:flex;align-items:center;color:#fff;overflow:hidden}
 .heli .photo{position:absolute;inset:0}
 .heli::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to right, rgba(15,14,12,.72) 0%, rgba(15,14,12,.45) 45%, rgba(15,14,12,.08) 80%)}
@@ -102,13 +96,11 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .heli h2{margin:22px 0 28px}
 .heli h3{font-size:28px;font-style:italic;margin-bottom:18px}
 
-/* testimonial */
 .testi .photo{grid-column:7 / span 6;aspect-ratio:3/2}
 .testi .text{grid-column:1 / span 5;order:-1}
 .testi blockquote{margin:24px 0 26px;font-family:var(--serif);font-size:clamp(22px,2vw,28px);line-height:1.45;font-weight:300}
 .stars{letter-spacing:.3em;font-size:12px;color:var(--muted)}
 
-/* why */
 .why{background:var(--night);color:var(--night-ink)}
 .why .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(56px,7vw,96px)}
 .why .head h2{grid-column:1 / span 6}
@@ -116,19 +108,17 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .why ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(28px,4vw,64px)}
 .why li{border-top:1px solid #3a3733;padding:28px 0 44px}
 .why .num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--night-muted)}
-.why h3{font-size:26px;margin:10px 0 14px}
+.why h3{font-size:26px;margin:0 0 14px}
 .why li p{color:var(--night-muted);font-size:15px;margin:0}
 .why .cta{margin-top:30px}
 
-/* press */
 .press .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,96px)}
 .press .pgroup{display:flex;flex-direction:column;gap:18px}
 .press .pgroup + .pgroup{border-left:1px solid var(--line);padding-left:clamp(32px,6vw,96px)}
-.press .logos{display:flex;flex-wrap:wrap;gap:clamp(24px,4vw,56px);align-items:center}
-.press img{height:130px;width:auto;filter:grayscale(1) contrast(1.15);opacity:.9;transition:opacity .3s}
+.press .logos{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,48px);align-items:center;justify-items:center}
+.press img{width:100%;max-width:300px;height:auto;filter:grayscale(1) contrast(1.15);opacity:.9;transition:opacity .3s}
 .press a:hover img{opacity:1}
 
-/* closing */
 .closing .photo{grid-column:1 / span 7;aspect-ratio:3/2}
 .closing .text{grid-column:9 / span 4}
 .closing blockquote{margin:22px 0 18px;font-family:var(--serif);font-size:22px;line-height:1.5;font-weight:300}
@@ -137,7 +127,6 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .connect p{max-width:60ch;margin:0 auto 40px;color:var(--ink-2)}
 .connect .actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap}
 
-/* footer */
 footer{background:var(--night);color:var(--night-muted);padding:clamp(64px,8vw,104px) 0 36px;font-size:14px}
 footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:40px}
 footer .brand{color:var(--night-ink);font-size:30px}
@@ -164,8 +153,7 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
   .press .wrap{grid-template-columns:1fr;text-align:center}
   .press .pgroup{align-items:center}
   .press .pgroup + .pgroup{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:32px}
-  .press .logos{display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;justify-items:center;width:100%}
-  .press img{height:112px}
+  .press .logos{width:100%;gap:8px 20px}
 }
 .close-menu{display:none}
 nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--pad);background:none;border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
@@ -198,12 +186,10 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 <section class="hero">
   <div class="photo"><img src="https://images-pw.pixieset.com/elementfield/1zY4646/NR-03240-5a485cac-2500.jpg" alt="Couple on the coast in Iceland at sunset" fetchpriority="high"></div>
   <div class="wrap">
-    <p class="label">Andreea &amp; Matthias · Iceland</p>
     <h1>We care about your Iceland elopement <em>more than a stranger should</em></h1>
     <p class="sub">Full service elopement planner and photographer duo, based in Iceland</p>
     <a href="https://loversofthenorth.is/elopement-photographer-iceland/" class="btn light">Free consultation</a>
   </div>
-  <div class="meta label">64°N · 21°W</div>
 </section>
 
 <section class="sec press" style="padding:clamp(44px,5vw,72px) 0;border-bottom:1px solid var(--line)">
@@ -216,7 +202,7 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
       </div>
     </div>
     <div class="pgroup">
-      <p class="label muted">Trained &amp; committed</p>
+      <p class="label muted">Certified</p>
       <div class="logos">
         <img src="https://images-pw.pixieset.com/site/BK8Mjk/ZDV7Zy/1-155ff4e3-500.png" alt="Thrive Graduate, The Business of Unconventional Weddings and Elopements" loading="lazy">
         <img src="https://images-pw.pixieset.com/site/BK8Mjk/0P3mvx/3-092a7ed8-1000.png" alt="Leave No Trace Aware Photographer" loading="lazy">
@@ -229,7 +215,6 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
   <div class="wrap split">
     <figure class="photo reveal" style="margin:0"><img src="https://images-pw.pixieset.com/site/BK8Mjk/pZyxZzo/KA-04605_2-d8c95fe6-2500.jpg" alt="Couple on a black sand beach in South Iceland at dusk" loading="lazy"></figure>
     <div class="text reveal">
-      <p class="label muted">In their words</p>
       <p class="quote-big">“The best days of our lives”</p>
       <p>A couple wrote this to us after their elopement. We read it out loud to each other and yes, we both got a bit teary.</p>
       <p>Because that's what we hope for every time. That years from now, you open your gallery and you're right back there.</p>
@@ -242,7 +227,6 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 <section class="sec courage" style="padding-top:0">
   <div class="wrap split">
     <div class="text reveal">
-      <p class="label muted">Your way</p>
       <h2>Getting married your way <em>takes courage</em></h2>
       <p>You've already done the hard part. You've chosen what feels true to you over what's expected.</p>
       <p>Then the questions start. Where should we go? When is the best time? How do we make it legal? And what if the weather changes everything?</p>
@@ -275,7 +259,7 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
       <p class="label">We're your helicopter elopement experts</p>
       <h2>Your vows, <em>high above Iceland</em></h2>
       <h3>An experience reserved for the few</h3>
-      <p>Matthias background in aviation has led us to specialize in crafting truly one-of-a-kind helicopter elopement packages.</p>
+      <p>Matthias’ background in aviation has led us to specialize in crafting truly one-of-a-kind helicopter elopement packages.</p>
       <p>Say <em>I do</em> in remote locations accessible only by helicopter and go on an adventure that stays with you long after the day has passed.</p>
       <p style="margin-top:30px"><a class="link label" href="https://loversofthenorth.is/helicopter-elopements-in-iceland/">Explore packages <span aria-hidden="true">→</span></a></p>
     </div>
@@ -300,15 +284,15 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
       <h2 class="reveal">Why eloping with us <em>is different</em></h2>
     </div>
     <ol>
-      <li class="reveal"><span class="num">01</span><h3>A planner and photographer, two in one</h3><p>Most couples hire a planner, a photographer and someone for the paperwork separately. With us it's one team. Matthias plans, Andreea photographs and nothing gets lost in between.</p></li>
-      <li class="reveal"><span class="num">02</span><h3>Local knowledge</h3><p>We live in Iceland all year round, and exploring its wildest corners is what we do for fun. You get real local knowledge: where to go and when to be there so it's just the two of you.</p></li>
-      <li class="reveal"><span class="num">03</span><h3>Experts in adventure and helicopter elopements</h3><p>Almost 20 years behind the camera and a private pilot planning your route.</p></li>
-      <li class="reveal"><span class="num">04</span><h3>Your own elopement planning portal</h3><p>We built a portal just for our couples. Your timeline, locations and every detail of your elopement in one place, so you always know what's happening and can simply enjoy the build-up.</p></li>
-      <li class="reveal"><span class="num">05</span><h3>Trusted vendors, handpicked</h3><p>Officiant, hair &amp; makeup, flowers, a cozy place to stay. We connect you with local people we know and trust, so you don't waste weeks searching.</p></li>
-      <li class="reveal"><span class="num">06</span><h3>Unlimited communication</h3><p>Before, during and after your trip, we're one message away. Questions, nerves, last-minute ideas, just send them.</p></li>
-      <li class="reveal"><span class="num">07</span><h3>Drone photography included</h3><p>Some places are only fully understood from above. Your story, and the vastness around it, from the ground and from the sky (weather &amp; location permitting)</p></li>
-      <li class="reveal"><span class="num">08</span><h3>Hand-selected photos, beautifully delivered</h3><p>We go through every image ourselves and keep only the ones that really tell your story. Each one is edited and gently retouched so it still looks like that day, then delivered in a beautiful online gallery you can share with your family and come back to for years.</p></li>
-      <li class="reveal"><span class="num">09</span><h3>Support with the paperwork</h3><p>Marrying legally in Iceland? We guide you through every document and deadline, step by step.</p></li>
+      <li class="reveal"><h3>A planner and photographer, two in one</h3><p>Most couples hire a planner, a photographer and someone for the paperwork separately. With us it's one team. Matthias plans, Andreea photographs and nothing gets lost in between.</p></li>
+      <li class="reveal"><h3>Local knowledge</h3><p>We live in Iceland all year round, and exploring its wildest corners is what we do for fun. You get real local knowledge: where to go and when to be there so it's just the two of you.</p></li>
+      <li class="reveal"><h3>Experts in adventure and helicopter elopements</h3><p>Almost 20 years behind the camera and a private pilot planning your route.</p></li>
+      <li class="reveal"><h3>Your own elopement planning portal</h3><p>We built a portal just for our couples. Your timeline, locations and every detail of your elopement in one place, so you always know what's happening and can simply enjoy the build-up.</p></li>
+      <li class="reveal"><h3>Trusted vendors, handpicked</h3><p>Officiant, hair &amp; makeup, flowers, a cozy place to stay. We connect you with local people we know and trust, so you don't waste weeks searching.</p></li>
+      <li class="reveal"><h3>Unlimited communication</h3><p>Before, during and after your trip, we're one message away. Questions, nerves, last-minute ideas, just send them.</p></li>
+      <li class="reveal"><h3>Drone photography included</h3><p>Some places are only fully understood from above. Your story, and the vastness around it, from the ground and from the sky (weather &amp; location permitting)</p></li>
+      <li class="reveal"><h3>Hand-selected photos, beautifully delivered</h3><p>We go through every image ourselves and keep only the ones that really tell your story. Each one is edited and gently retouched so it still looks like that day, then delivered in a beautiful online gallery you can share with your family and come back to for years.</p></li>
+      <li class="reveal"><h3>Support with the paperwork</h3><p>Marrying legally in Iceland? We guide you through every document and deadline, step by step.</p></li>
     </ol>
     <p class="cta"><a class="link label" href="https://loversofthenorth.is/elopement-photographer-iceland/">See our packages <span aria-hidden="true">→</span></a></p>
   </div>
@@ -319,7 +303,6 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
   <div class="wrap split">
     <figure class="reveal" style="margin:0;grid-column:1 / span 7">
       <div class="photo" style="aspect-ratio:3/2"><img src="https://images-pw.pixieset.com/elementfield/qye9xop/MW_IcelandElopement-7-d45d57b4-2500.jpg" alt="Bride standing in front of Kirkjufell" loading="lazy"></div>
-      <figcaption class="caption label">Kirkjufell</figcaption>
     </figure>
     <div class="text reveal">
       <p class="label muted">Lea &amp; Daniel</p>
