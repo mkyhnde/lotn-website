@@ -108,9 +108,9 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .heli{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#2a2926;overflow:hidden}
 .heli > .wrap{padding-bottom:clamp(56px,9vh,110px)}
 .heli .photo{position:absolute;inset:0}
-.heli::before{display:none}
+.heli::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse 50% 72% at 76% 56%, rgba(246,243,238,.86) 0%, rgba(246,243,238,.7) 38%, rgba(246,243,238,.3) 68%, rgba(246,243,238,0) 100%)}
 .heli .wrap{position:relative;z-index:2;width:100%}
-.heli .inner{max-width:540px;margin-left:auto;padding:clamp(36px,4vw,56px);background:rgba(246,243,238,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.heli .inner{max-width:500px;margin-left:auto}
 .heli .inner h2{margin-top:18px}
 .heli .inner p{color:#3a3833}
 .heli h2{margin:22px 0 28px}
@@ -179,7 +179,7 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
   .heli::before{display:none}
   .heli .photo{position:relative;inset:auto;aspect-ratio:4/5;margin-top:40px}
   .heli .photo img{object-position:38% 70%}
-  .heli .inner{margin-left:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .heli .inner{margin-left:0}
   .hero::before{background:linear-gradient(to bottom, rgba(15,14,12,.35) 0%, rgba(15,14,12,0) 16%, rgba(15,14,12,.5) 40%, rgba(15,14,12,.85) 100%)}
   header.site .bar{height:68px}
   header.site:not(.nav-top) .bar{height:60px}
@@ -189,7 +189,8 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
   .heli > .wrap{padding-bottom:0}
   .heli .photo{position:relative;inset:auto;aspect-ratio:16/10;margin-top:48px}
   .heli .photo img{object-position:38% 70%}
-  .heli .inner{margin-left:0;max-width:640px;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  .heli::before{display:none}
+  .heli .inner{margin-left:0;max-width:640px}
 }
 .close-menu{display:none}
 nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--pad);background:none;border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
@@ -221,7 +222,7 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 <section class="hero">
   <div class="photo"><img src="https://images-pw.pixieset.com/elementfield/1zY4646/NR-03240-5a485cac-2500.jpg" alt="Couple on the coast in Iceland at sunset" fetchpriority="high"></div>
   <div class="wrap">
-    <p class="intro-line">Introducing a new kind of elopement</p>
+    <p class="intro-line">Introducing a new kind of adventure elopement experience</p>
     <h1>Elopement Retreats <em>in Iceland</em></h1>
     <p class="sub">Come with us on an extraordinary journey to the most remote places in Iceland. Led by those who call Iceland their home, you begin your marriage with a transformative experience and a kind of magic that carries you through the years ahead and protects your love.</p>
     <a href="https://loversofthenorth.is/contact/" class="btn light">Free consultation</a>
