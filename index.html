@@ -49,11 +49,11 @@ p{margin:0 0 1.1em}
 .topline .label{font-size:10px;opacity:.85}
 .topline a{border-bottom:1px solid transparent;transition:border-color .3s}
 .topline a:hover{border-bottom-color:currentColor}
-header.site{position:fixed;top:0;left:0;right:0;z-index:20;color:var(--ink);transition:transform .45s cubic-bezier(.2,.7,.2,1),color .35s}
-header.site::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(246,243,238,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line);transition:opacity .35s}
+header.site{position:fixed;top:0;left:0;right:0;z-index:20;color:#f1ece4;transition:transform .45s cubic-bezier(.2,.7,.2,1),color .35s}
+header.site::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(22,21,19,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(244,240,232,.08);transition:opacity .35s}
 header.site.nav-top{color:#fff}
 header.site.nav-top::before{opacity:0}
-header.site:not(.nav-top) .topline .wrap{border-bottom-color:var(--line)}
+header.site:not(.nav-top) .topline .wrap{border-bottom-color:rgba(244,240,232,.08)}
 header.site.nav-hidden{transform:translateY(-100%)}
 header.site .bar{display:flex;align-items:center;justify-content:space-between;height:84px;transition:height .35s}
 header.site:not(.nav-top) .bar{height:68px}
@@ -80,7 +80,7 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .dd-btn{background:none;border:0;color:inherit;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;cursor:pointer;padding:0;display:inline-flex;gap:10px;align-items:center;transition:opacity .3s}
 .dd-btn::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
 .dd:hover .dd-btn::after,.dd.open .dd-btn::after{transform:translateY(1px) rotate(225deg)}
-.dd-menu{position:absolute;top:calc(100% + 20px);left:50%;min-width:250px;background:rgba(246,243,238,.97);color:var(--ink);padding:16px 0;box-shadow:0 12px 32px rgba(20,18,15,.10);opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .3s,transform .3s,visibility .3s}
+.dd-menu{position:absolute;top:calc(100% + 20px);left:50%;min-width:250px;background:rgba(22,21,19,.9);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:#f1ece4;border:1px solid rgba(244,240,232,.1);padding:16px 0;opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .3s,transform .3s,visibility .3s}
 .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px}
 .dd:hover .dd-menu,.dd.open .dd-menu,.dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
 nav.main .dd-menu a{display:block;padding:11px 28px;white-space:nowrap}
@@ -177,7 +177,7 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
 @media (max-width:980px){
   nav.main{display:none}
   .menu-btn{display:block}
-  nav.main.open{display:flex;position:fixed;inset:0;background:var(--paper);color:var(--ink);flex-direction:column;justify-content:center;gap:28px;z-index:30}
+  nav.main.open{display:flex;position:fixed;inset:0;background:#161513;color:#f1ece4;flex-direction:column;justify-content:center;gap:28px;z-index:30}
   nav.main.open a{font-size:13px}
   nav.main.open .dd{display:flex;flex-direction:column;align-items:center}
   nav.main.open .dd-btn{font-size:13px;cursor:default}
@@ -218,7 +218,7 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
   .heli .inner{margin-left:0;max-width:640px}
 }
 .close-menu{display:none}
-nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--pad);background:none;border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
+nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--pad);background:none;border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:#f1ece4}
 </style>
 </head>
 <body>
