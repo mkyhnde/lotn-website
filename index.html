@@ -119,7 +119,7 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .testi .photo{grid-column:7 / span 6;aspect-ratio:3/2}
 .testi .text{grid-column:1 / span 5;order:-1}
 .testi blockquote{margin:24px 0 26px;font-family:var(--serif);font-size:clamp(22px,2vw,28px);line-height:1.45;font-weight:300}
-.stars{letter-spacing:.3em;font-size:12px;color:var(--muted)}
+.stars{letter-spacing:.3em;font-size:13px;color:#b8955a}
 
 .why{background:var(--night);color:var(--night-ink)}
 .why .head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:24px;margin-bottom:clamp(56px,7vw,96px)}
@@ -471,10 +471,10 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
   }
   (function(){var sl=document.querySelector('.tslider');if(!sl)return;var s=[].slice.call(sl.querySelectorAll('.slide')),d=[].slice.call(document.querySelectorAll('.tdots button')),i=0,t=null,paused=false;
     function go(n){if(n===i)return;var o=s[i];o.classList.remove('active');o.classList.add('leaving');o.setAttribute('aria-hidden','true');setTimeout(function(){o.classList.remove('leaving')},900);i=(n+s.length)%s.length;s[i].classList.add('active');s[i].setAttribute('aria-hidden','false');d.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false')})}
-    function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){if(!paused)go(i+1)},7000)}
+    function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){if(!paused)go(i+1)},6000)}
     function stop(){if(t)clearInterval(t)}
     d.forEach(function(b,k){b.addEventListener('click',function(){go(k);start()})});
-    var box=sl.parentNode;box.addEventListener('mouseenter',function(){paused=true});box.addEventListener('mouseleave',function(){paused=false});box.addEventListener('focusin',function(){paused=true});box.addEventListener('focusout',function(){paused=false});
+    document.addEventListener('visibilitychange',function(){paused=document.hidden});
     start()})();
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
