@@ -142,6 +142,15 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .closing .photo{grid-column:1 / span 7;aspect-ratio:3/2}
 .closing .text{grid-column:9 / span 4}
 .closing blockquote{margin:22px 0 18px;font-family:var(--serif);font-size:22px;line-height:1.5;font-weight:300}
+.tslider{display:grid;overflow:hidden}
+.tslider .slide{grid-area:1 / 1;align-self:center;opacity:0;transform:translateX(48px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.tslider .slide.active{opacity:1;transform:none;pointer-events:auto}
+.tslider .slide.leaving{opacity:0;transform:translateX(-48px)}
+.tdots{display:flex;gap:12px;margin-top:22px}
+.tdots button{width:28px;height:2px;padding:0;border:0;background:var(--line);cursor:pointer;transition:background .4s}
+.tdots button[aria-selected="true"]{background:var(--ink)}
+.tdots button:focus-visible{outline:1px solid var(--ink);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.tslider .slide{transition:none}}
 .connect{text-align:center;border-top:1px solid var(--line)}
 .connect h2{margin:22px auto 26px;max-width:16ch}
 .connect p{max-width:60ch;margin:0 auto 40px;color:var(--ink-2)}
@@ -336,16 +345,51 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 </section>
 
 
-<section class="sec closing" style="padding-top:0">
+<section class="sec closing">
   <div class="wrap split">
     <figure class="reveal" style="margin:0;grid-column:1 / span 7">
       <div class="photo" style="aspect-ratio:3/2"><img src="https://images-pw.pixieset.com/elementfield/qye9xop/MW_IcelandElopement-7-d45d57b4-2500.jpg" alt="Bride standing in front of Kirkjufell" loading="lazy"></div>
     </figure>
     <div class="text reveal">
-      <p class="label muted">Lea &amp; Daniel</p>
-      <h2 style="font-size:clamp(32px,3.2vw,46px)">“They took care <em>of everything”</em></h2>
-      <blockquote>From the very first email, we knew we were in the best hands. Andreea and her husband handled every single detail. We ABSOLUTELY loved the helicopter flight! They even made sure we had champagne waiting after we said our vows. We felt completely taken care of, so we could focus on each other and the moment. It was the most effortless and memorable experience we’ve ever had.</blockquote>
-      <p class="stars" aria-label="Five stars">★★★★★</p>
+      <div class="tslider" aria-roledescription="carousel" aria-label="What our couples say">
+        <div class="slide active" aria-hidden="false">
+          <p class="label muted">Lea &amp; Daniel</p>
+          <h2 style="font-size:clamp(32px,3.2vw,46px)">“They took care <em>of everything”</em></h2>
+          <blockquote>From the very first email, we knew we were in the best hands. Andreea and her husband handled every single detail. We ABSOLUTELY loved the helicopter flight! They even made sure we had champagne waiting after we said our vows. We felt completely taken care of, so we could focus on each other and the moment. It was the most effortless and memorable experience we’ve ever had.</blockquote>
+          <p class="stars" aria-label="Five stars">★★★★★</p>
+        </div>
+        <div class="slide" aria-hidden="true">
+          <p class="label muted">Tanja &amp; Alex</p>
+          <h2 style="font-size:clamp(32px,3.2vw,46px)">“We felt very well taken care of <em>throughout our elopement”</em></h2>
+          <blockquote>After the consultation call, we knew we want Andreea to be our photographer. We were dependent on the weather, but arranging a spontaneous session was smooth because she kept more days blocked for us. The shoot itself was very fun and we did enjoy it a lot.</blockquote>
+          <p class="stars" aria-label="Five stars">★★★★★</p>
+        </div>
+        <div class="slide" aria-hidden="true">
+          <p class="label muted">Ashlee &amp; Stefan</p>
+          <h2 style="font-size:clamp(32px,3.2vw,46px)">“We felt <em>so comfortable”</em></h2>
+          <blockquote>Andreea was amazing! We felt so comfortable with her for our couples sessions. I love her artistic eye and how sweet she is. Our pictures are beyond anything I could have imagined!</blockquote>
+          <p class="stars" aria-label="Five stars">★★★★★</p>
+        </div>
+        <div class="slide" aria-hidden="true">
+          <p class="label muted">Emily &amp; Dan</p>
+          <h2 style="font-size:clamp(32px,3.2vw,46px)">“We booked the secret waterfall with Andreea <em>and it didn’t disappoint”</em></h2>
+          <blockquote>My husband and I love to find photographers when we travel to new countries. She was really good at posing us and capturing those candid moments of how we truly felt in that moment. She had a quick turnaround for our photos and she provided previews a day or two later to get you excited for the full album!</blockquote>
+          <p class="stars" aria-label="Five stars">★★★★★</p>
+        </div>
+        <div class="slide" aria-hidden="true">
+          <p class="label muted">Reetha &amp; Dhillon</p>
+          <h2 style="font-size:clamp(32px,3.2vw,46px)">“One of the best photo sessions <em>we’ve had!”</em></h2>
+          <blockquote>Thank you for bringing our vision to life!</blockquote>
+          <p class="stars" aria-label="Five stars">★★★★★</p>
+        </div>
+      </div>
+      <div class="tdots" role="tablist" aria-label="Choose a testimonial">
+        <button type="button" role="tab" aria-label="Lea and Daniel" aria-selected="true"></button>
+        <button type="button" role="tab" aria-label="Tanja and Alex" aria-selected="false"></button>
+        <button type="button" role="tab" aria-label="Ashlee and Stefan" aria-selected="false"></button>
+        <button type="button" role="tab" aria-label="Emily and Dan" aria-selected="false"></button>
+        <button type="button" role="tab" aria-label="Reetha and Dhillon" aria-selected="false"></button>
+      </div>
     </div>
   </div>
 </section>
@@ -425,6 +469,13 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
     window.addEventListener('scroll',function(){if(!pk){pk=true;requestAnimationFrame(upd)}},{passive:true});
     window.addEventListener('resize',upd);upd();
   }
+  (function(){var sl=document.querySelector('.tslider');if(!sl)return;var s=[].slice.call(sl.querySelectorAll('.slide')),d=[].slice.call(document.querySelectorAll('.tdots button')),i=0,t=null,paused=false;
+    function go(n){if(n===i)return;var o=s[i];o.classList.remove('active');o.classList.add('leaving');o.setAttribute('aria-hidden','true');setTimeout(function(){o.classList.remove('leaving')},900);i=(n+s.length)%s.length;s[i].classList.add('active');s[i].setAttribute('aria-hidden','false');d.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false')})}
+    function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){if(!paused)go(i+1)},7000)}
+    function stop(){if(t)clearInterval(t)}
+    d.forEach(function(b,k){b.addEventListener('click',function(){go(k);start()})});
+    var box=sl.parentNode;box.addEventListener('mouseenter',function(){paused=true});box.addEventListener('mouseleave',function(){paused=false});box.addEventListener('focusin',function(){paused=true});box.addEventListener('focusout',function(){paused=false});
+    start()})();
   if('IntersectionObserver' in window){
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
     document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)});
