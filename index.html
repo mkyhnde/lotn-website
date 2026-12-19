@@ -476,9 +476,12 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 <script>
 (function(){
   var h=document.querySelector('header.site'), y=window.scrollY, tk=false, menuOpen=false;
-  function atTop(){h.classList.toggle('nav-top',window.scrollY<40)}
-  atTop();
-  window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var n=window.scrollY,d=n-y;atTop();if(menuOpen||n<80||d<-6){h.classList.remove('nav-hidden')}else if(d>6){h.classList.add('nav-hidden')}if(Math.abs(d)>6)y=n;tk=false})},{passive:true});
+  h.classList.toggle('nav-top',window.scrollY<40);
+  window.addEventListener('scroll',function(){if(tk)return;tk=true;requestAnimationFrame(function(){var n=window.scrollY,d=n-y;
+    if(menuOpen||n<10){h.classList.remove('nav-hidden');h.classList.toggle('nav-top',n<40)}
+    else if(d>6){h.classList.add('nav-hidden')}
+    else if(d<-6){h.classList.remove('nav-hidden');h.classList.toggle('nav-top',n<40)}
+    if(Math.abs(d)>6)y=n;tk=false})},{passive:true});
   h.addEventListener('focusin',function(){h.classList.remove('nav-hidden')});
   var nav=document.getElementById('mainnav'), btn=document.querySelector('.menu-btn'), close=document.querySelector('.close-menu');
   function setMenu(o){menuOpen=o;nav.classList.toggle('open',o);btn.setAttribute('aria-expanded',o?'true':'false');document.documentElement.style.overflow=o?'hidden':''}
