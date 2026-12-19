@@ -76,6 +76,16 @@ nav.main{display:flex;gap:34px;align-items:center}
 nav.main a{font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;transition:opacity .3s}
 nav.main a:hover{opacity:.6}
 nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
+.dd{position:relative}
+.dd-btn{background:none;border:0;color:inherit;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;font-weight:400;cursor:pointer;padding:0;display:inline-flex;gap:10px;align-items:center;transition:opacity .3s}
+.dd-btn::after{content:"";width:5px;height:5px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .3s}
+.dd:hover .dd-btn::after,.dd.open .dd-btn::after{transform:translateY(1px) rotate(225deg)}
+.dd-menu{position:absolute;top:calc(100% + 20px);left:50%;min-width:250px;background:rgba(246,243,238,.97);color:var(--ink);padding:16px 0;box-shadow:0 12px 32px rgba(20,18,15,.10);opacity:0;visibility:hidden;transform:translate(-50%,8px);transition:opacity .3s,transform .3s,visibility .3s}
+.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-20px;height:20px}
+.dd:hover .dd-menu,.dd.open .dd-menu,.dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+nav.main .dd-menu a{display:block;padding:11px 28px;white-space:nowrap}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.hero .actions .btn{min-width:170px;text-align:center;letter-spacing:.24em;text-transform:uppercase;font-size:11px}
 .menu-btn{display:none;background:none;border:0;color:inherit;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;padding:14px 0;cursor:pointer}
 
 .hero{position:relative;height:100svh;min-height:620px;color:#fff;display:flex;align-items:flex-end;overflow:hidden}
@@ -169,6 +179,12 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
   .menu-btn{display:block}
   nav.main.open{display:flex;position:fixed;inset:0;background:var(--paper);color:var(--ink);flex-direction:column;justify-content:center;gap:28px;z-index:30}
   nav.main.open a{font-size:13px}
+  nav.main.open .dd{display:flex;flex-direction:column;align-items:center}
+  nav.main.open .dd-btn{font-size:13px;cursor:default}
+  nav.main.open .dd-btn::after{display:none}
+  nav.main.open .dd-menu{position:static;transform:none;opacity:1;visibility:visible;background:none;box-shadow:none;padding:12px 0 0;min-width:0;text-align:center}
+  nav.main.open .dd-menu::before{display:none}
+  nav.main.open .dd-menu a{font-size:11px;padding:7px 0;opacity:.7}
   .split{grid-template-columns:1fr;gap:40px}
   .split > *{grid-column:1 / -1 !important;order:0 !important}
   .why .head{grid-template-columns:1fr}.why .head>*{grid-column:1/-1 !important}
@@ -220,8 +236,14 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
     <nav class="main" id="mainnav" aria-label="Main">
       <button class="close-menu" aria-label="Close menu">Close</button>
       <a href="https://loversofthenorth.is/about/">About</a>
-      <a href="https://loversofthenorth.is/elopement-photographer-iceland/">Iceland Elopements</a>
-      <a href="https://loversofthenorth.is/helicopter-elopements-in-iceland/">Helicopter Elopements</a>
+      <div class="dd">
+        <button type="button" class="dd-btn" aria-expanded="false" aria-haspopup="true">Elopements</button>
+        <div class="dd-menu">
+          <a href="https://loversofthenorth.is/elopement-photographer-iceland/">Iceland Elopements</a>
+          <a href="https://loversofthenorth.is/contact/">Transylvania Elopements</a>
+          <a href="https://loversofthenorth.is/helicopter-elopements-in-iceland/">Helicopter Elopements</a>
+        </div>
+      </div>
       <a href="https://loversofthenorth.is/blog/">Journal</a>
       <a href="https://loversofthenorth.is/contact/" class="inquire">Inquire</a>
     </nav>
@@ -232,9 +254,12 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
   <div class="photo"><img src="https://images-pw.pixieset.com/elementfield/1zY4646/NR-03240-5a485cac-2500.jpg" alt="Couple on the coast in Iceland at sunset" fetchpriority="high"></div>
   <div class="wrap">
     <p class="intro-line">Introducing a new kind of adventure elopement experience</p>
-    <h1>Elopement Retreats <em>in Iceland</em></h1>
+    <h1>Elopement Retreats <em>in Iceland &amp; Transylvania</em></h1>
     <p class="sub">Come with us on an extraordinary journey to the most remote places in Iceland. Led by those who call Iceland their home, you begin your marriage with a transformative experience and a kind of magic that carries you through the years ahead and protects your love.</p>
-    <a href="https://loversofthenorth.is/contact/" class="btn light">Free consultation</a>
+    <div class="actions">
+      <a href="https://loversofthenorth.is/elopement-photographer-iceland/" class="btn light">Iceland</a>
+      <a href="https://loversofthenorth.is/contact/" class="btn light">Transylvania</a>
+    </div>
   </div>
 </section>
 
@@ -469,6 +494,10 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
     window.addEventListener('scroll',function(){if(!pk){pk=true;requestAnimationFrame(upd)}},{passive:true});
     window.addEventListener('resize',upd);upd();
   }
+  (function(){var dd=document.querySelector('.dd');if(!dd)return;var b=dd.querySelector('.dd-btn');
+    b.addEventListener('click',function(e){e.stopPropagation();var o=!dd.classList.contains('open');dd.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false')});
+    document.addEventListener('click',function(e){if(!dd.contains(e.target)){dd.classList.remove('open');b.setAttribute('aria-expanded','false')}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'){dd.classList.remove('open');b.setAttribute('aria-expanded','false')}})})();
   (function(){var sl=document.querySelector('.tslider');if(!sl)return;var s=[].slice.call(sl.querySelectorAll('.slide')),d=[].slice.call(document.querySelectorAll('.tdots button')),i=0,t=null,paused=false;
     function go(n){if(n===i)return;var o=s[i];o.classList.remove('active');o.classList.add('leaving');o.setAttribute('aria-hidden','true');setTimeout(function(){o.classList.remove('leaving')},900);i=(n+s.length)%s.length;s[i].classList.add('active');s[i].setAttribute('aria-hidden','false');d.forEach(function(b,k){b.setAttribute('aria-selected',k===i?'true':'false')})}
     function start(){stop();if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)t=setInterval(function(){if(!paused)go(i+1)},6000)}
