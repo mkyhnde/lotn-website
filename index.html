@@ -493,6 +493,7 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
     px.forEach(function(im){im.style.willChange='transform'});
     function upd(){pk=false;var vh=window.innerHeight;px.forEach(function(im){var r=im.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>vh)return;
       if(im.closest('.hero')){var q=Math.min(Math.max(window.scrollY/vh,0),1);im.style.transform='translateY('+(q*10).toFixed(2)+'%) scale('+(1.02+q*0.1).toFixed(3)+')';return}
+      if(im.closest('.wide,.heli')){var z=Math.min(Math.max((vh-r.top)/(vh+r.height),0),1);im.style.transform='scale('+(1.02+z*0.2).toFixed(3)+')';return}
       var p=(vh-r.top)/(vh+r.height);im.style.transform='translateY('+((0.5-p)*10).toFixed(2)+'%) scale(1.15)'})}
     window.addEventListener('scroll',function(){if(!pk){pk=true;requestAnimationFrame(upd)}},{passive:true});
     window.addEventListener('resize',upd);upd();
