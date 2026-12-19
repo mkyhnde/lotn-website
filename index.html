@@ -108,9 +108,10 @@ nav.main a.inquire{border:1px solid currentColor;padding:11px 20px}
 .heli{position:relative;min-height:92svh;display:flex;align-items:flex-end;color:#2a2926;overflow:hidden}
 .heli > .wrap{padding-bottom:clamp(56px,9vh,110px)}
 .heli .photo{position:absolute;inset:0}
-.heli::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(to left, rgba(246,243,238,.62) 0%, rgba(246,243,238,.38) 38%, rgba(246,243,238,0) 62%)}
+.heli::before{display:none}
 .heli .wrap{position:relative;z-index:2;width:100%}
-.heli .inner{max-width:500px;margin-left:auto}
+.heli .inner{max-width:540px;margin-left:auto;padding:clamp(36px,4vw,56px);background:rgba(246,243,238,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.heli .inner h2{margin-top:18px}
 .heli .inner p{color:#3a3833}
 .heli h2{margin:22px 0 28px}
 .heli h3{font-size:28px;font-style:italic;margin-bottom:18px}
@@ -178,10 +179,17 @@ footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;disp
   .heli::before{display:none}
   .heli .photo{position:relative;inset:auto;aspect-ratio:4/5;margin-top:40px}
   .heli .photo img{object-position:38% 70%}
-  .heli .inner{margin-left:0}
+  .heli .inner{margin-left:0;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
   .hero::before{background:linear-gradient(to bottom, rgba(15,14,12,.35) 0%, rgba(15,14,12,0) 16%, rgba(15,14,12,.5) 40%, rgba(15,14,12,.85) 100%)}
   header.site .bar{height:68px}
   header.site:not(.nav-top) .bar{height:60px}
+}
+@media (max-width:1100px){
+  .heli{flex-direction:column-reverse;align-items:stretch;min-height:0;padding-top:clamp(72px,9vw,110px);background:var(--paper)}
+  .heli > .wrap{padding-bottom:0}
+  .heli .photo{position:relative;inset:auto;aspect-ratio:16/10;margin-top:48px}
+  .heli .photo img{object-position:38% 70%}
+  .heli .inner{margin-left:0;max-width:640px;padding:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 .close-menu{display:none}
 nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--pad);background:none;border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:var(--ink)}
