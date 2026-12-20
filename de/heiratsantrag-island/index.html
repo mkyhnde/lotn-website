@@ -719,10 +719,10 @@ var L=dr.getTotalLength();dr.style.strokeDasharray=L;dr.style.strokeDashoffset=L
 if(reduce){svg.setAttribute('viewBox',c.join(' '));dr.style.strokeDashoffset=0;st.forEach(function(s){s.classList.add('on')});m.classList.add('done');return}
 svg.setAttribute('viewBox',f.join(' '));var t0=null,Z=2200,D=2800,tok=m._tok=(m._tok||0)+1;
 function zoom(ts){if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/Z),e=ease(k);svg.setAttribute('viewBox',f.map(function(v,i){return (v+(c[i]-v)*e).toFixed(2)}).join(' '));if(m._tok!==tok)return;if(k<1)requestAnimationFrame(zoom);else{t0=null;st[0].classList.add('on');requestAnimationFrame(draw)}}
-function draw(ts){if(m._tok!==tok)return;if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/D),e=ease(k);dr.style.strokeDashoffset=L*(1-e);var n=Math.ceil(e*st.length);for(var i=0;i<n;i++)st[i].classList.add('on');if(k<1)requestAnimationFrame(draw);else{st.forEach(function(s){s.classList.add('on')});m.classList.add('done')}}
+function draw(ts){if(m._tok!==tok)return;if(!t0)t0=ts;var k=Math.min(1,(ts-t0)/D),e=ease(k);dr.style.strokeDashoffset=L*(1-e);var n=Math.ceil(e*st.length);for(var i=0;i<n;i++)st[i].classList.add('on');if(k<1)requestAnimationFrame(draw);else{st.forEach(function(s){s.classList.add('on')});m.classList.add('done');clearTimeout(m._lp);m._lp=setTimeout(function(){if(m._in&&m._tok===tok)run(m)},3500)}}
 requestAnimationFrame(zoom)}
 maps.forEach(function(m){m.classList.add('js');m.addEventListener('click',function(){run(m)})});
-if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.5){if(!e.target._in){e.target._in=true;run(e.target)}}else if(e.intersectionRatio===0){e.target._in=false;e.target._tok=(e.target._tok||0)+1}})},{threshold:[0,.5]});maps.forEach(function(m){io.observe(m)})}else maps.forEach(run);
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.5){if(!e.target._in){e.target._in=true;run(e.target)}}else if(e.intersectionRatio<.1){e.target._in=false;e.target._tok=(e.target._tok||0)+1;clearTimeout(e.target._lp)}})},{threshold:[0,.1,.5]});maps.forEach(function(m){io.observe(m)})}else maps.forEach(run);
 })();
 </script>
 </body>
