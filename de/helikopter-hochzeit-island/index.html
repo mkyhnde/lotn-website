@@ -70,7 +70,7 @@ p{margin:0 0 1.1em}
 .btn.light:hover{background:var(--paper);color:var(--ink)}
 .photo{position:relative;overflow:hidden;background:var(--paper-2)}
 .photo img{width:100%;height:100%;object-fit:cover}
-.photo::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(/images/grain-a.webp) repeat;background-size:256px;opacity:.35}
+.photo::after{content:none}
 .caption{margin-top:14px;color:var(--muted)}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity 1.2s ease,transform 1.2s ease}
 .reveal.in{opacity:1;transform:none}
@@ -387,7 +387,7 @@ a.dd-btn,nav.main.open a.dd-btn{cursor:pointer}
 @media (max-width:980px){.insta .row{grid-template-columns:repeat(3,1fr)}}
 
 /*TEXTURE*/
-body::after{content:"";position:fixed;inset:0;z-index:70;pointer-events:none;background:url(/images/grain-a.webp) repeat;background-size:256px;opacity:.45;transform:translateZ(0)}
+body,.about,.duo,.more,.whyh,.steps,.facts,.rt-teaser,.how,.hae,.custom{background-image:url(/images/grain-a.webp);background-size:256px}
 footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);background-image:url(/images/blacksand.webp);background-size:320px}
 .pk,.pkgs{background:#131210 url(/images/blacksand.webp) repeat;background-size:320px;color:var(--night-ink)}
 .pk h2,.pkgs h2,.pk .head h2,.pkgs .head h2{color:#f1ece4}
