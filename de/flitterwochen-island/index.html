@@ -662,5 +662,13 @@ b.addEventListener('click',function(e){var c=e.target.getAttribute('data-cc');if
 var g=c==='granted'?'granted':'denied';gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});dataLayer.push({event:'consent_'+c});b.classList.remove('show');});
 document.querySelectorAll('.cc-open').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open();})});})();
 </script>
+<script>
+(function(){var K='lotn_langpos';function secs(){return Array.prototype.slice.call(document.querySelectorAll('body > section, body > main > section, body > footer'));}
+document.querySelectorAll('.lang a').forEach(function(a){a.addEventListener('click',function(){try{var s=secs(),i=0,off=0;for(var k=0;k<s.length;k++){var r=s[k].getBoundingClientRect();if(r.top<=1){i=k;off=-r.top/(r.height||1);}}sessionStorage.setItem(K,JSON.stringify({i:i,off:off,y:window.scrollY,h:document.documentElement.scrollHeight}));}catch(e){}});});
+var p=null;try{p=JSON.parse(sessionStorage.getItem(K));sessionStorage.removeItem(K);}catch(e){}
+if(!p||(!p.y&&!p.i))return;if('scrollRestoration' in history)history.scrollRestoration='manual';
+function go(){var s=secs(),t=s[p.i],y;if(t&&s.length>p.i){var r=t.getBoundingClientRect();y=r.top+window.scrollY+p.off*r.height;}else{y=p.y/p.h*document.documentElement.scrollHeight;}document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,y);document.documentElement.style.scrollBehavior='';}
+go();window.addEventListener('load',go);setTimeout(go,400);})();
+</script>
 </body>
 </html>
