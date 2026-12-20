@@ -174,6 +174,12 @@ footer h4{margin:0 0 18px;font-weight:400;font-size:10px;letter-spacing:.32em;te
 footer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
 footer a:hover{color:var(--night-ink)}
 footer .legal{margin-top:72px;padding-top:26px;border-top:1px solid #33312d;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+footer .lic{margin-top:72px;padding-top:56px;border-top:1px solid #33312d;display:flex;flex-direction:column;align-items:center;text-align:center;gap:26px}
+footer .lic img{display:block;width:150px;height:auto;aspect-ratio:360/394}
+footer .lic .lines{font-size:11px;letter-spacing:.16em;line-height:2.1;text-transform:uppercase;color:var(--night-muted)}
+footer .lic .lines .hi{color:var(--night-ink)}
+footer .lic .lines a{border-bottom:1px solid #4a4741}
+
 
 @media (max-width:980px){
   nav.main{display:none}
@@ -344,11 +350,17 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
         </ul>
       </div>
     </div>
-    <div class="legal">
-      <span>© 2026 Lovers of the North by Maktub ehf. · Kt. 460325-0130 · VAT 156252 · <a href="https://maktub.is" target="_blank" rel="noopener">maktub.is</a></span>
-      <span>Licensed day tour provider · No. 2026-073</span>
-      <span><a href="/privacy-policy/">Privacy Policy</a></span>
-      <span>64°N · 21°W · Kjalarnes</span>
+    <div class="lic">
+      <a href="https://www.ferdamalastofa.is/en/licences-legislation/valid-licences/list-of-day-tour-providers" target="_blank" rel="noopener"><img loading="lazy" decoding="async" src="/images/licence-2026-073.webp" alt="Ferðamálastofa authorized day tour provider, licence 2026-073" width="150" height="164"></a>
+      <div class="lines">
+        <div class="hi">Licensed day tour provider · No. 2026-073</div>
+        <div>Issued and supervised by the Icelandic Tourist Board (<a href="https://www.ferdamalastofa.is/en/licences-legislation/valid-licences/list-of-day-tour-providers" target="_blank" rel="noopener">Ferðamálastofa</a>)</div>
+        <div>© 2026 Lovers of the North by Maktub ehf. · Kt. 460325-0130 · VAT 156252 · <a href="https://maktub.is" target="_blank" rel="noopener">maktub.is</a></div>
+        <div>Registered with <a href="https://www.skatturinn.is/fyrirtaekjaskra/leit/kennitala/4603250130" target="_blank" rel="noopener">Fyrirtækjaskrá Skattsins</a></div>
+        <div>Registered address: Hjallabarð 3 · 276 Kjós · Iceland</div>
+        <div>Office in Kjalarnes · 64°N · 21°W</div>
+        <div><a href="/privacy-policy/">Privacy Policy</a></div>
+      </div>
     </div>
   </div>
 </footer>
