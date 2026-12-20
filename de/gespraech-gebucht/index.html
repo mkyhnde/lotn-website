@@ -235,6 +235,23 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 @media (max-width:640px){.topline .wrap > span:last-child > span:first-child{display:none}.topline .lang{border-left:0;padding-left:0}}
 
 header.site.nav-top{background:rgba(22,21,19,.84);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+
+/*NAVBP*/@media (max-width:1180px){
+  nav.main{display:none}
+  .menu-btn{display:block}
+  nav.main.open{display:flex;position:fixed;inset:0;background:#161513;color:#f1ece4;flex-direction:column;justify-content:center;gap:28px;z-index:30}
+  nav.main.open a{font-size:13px}
+  nav.main.open .dd{display:flex;flex-direction:column;align-items:center}
+  nav.main.open .dd-btn{font-size:13px;cursor:default}
+  nav.main.open .dd-btn::after{display:none}
+  nav.main.open .dd-menu{position:static;transform:none;opacity:1;visibility:visible;background:none;box-shadow:none;border:0;-webkit-backdrop-filter:none;backdrop-filter:none;padding:12px 0 0;min-width:0;text-align:center}
+  nav.main.open .dd-menu::before{display:none}
+  nav.main.open .dd-menu a{font-size:11px;padding:7px 0;opacity:.7}
+  .close-menu{display:none}
+  nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--pad);background:none;border:0;font:inherit;font-size:11px;letter-spacing:.26em;text-transform:uppercase;cursor:pointer;color:#f1ece4}
+}
+nav.main a,.dd-btn,.brand{white-space:nowrap}
+nav.main.open{overflow-y:auto;justify-content:safe center;padding:72px 0 40px;gap:22px}
 </style>
 <style>
 .eyebrow{font-family:var(--serif);font-style:italic;font-size:clamp(19px,1.6vw,22px);color:var(--muted)}
