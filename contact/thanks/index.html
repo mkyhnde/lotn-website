@@ -479,5 +479,8 @@ b.addEventListener('click',function(e){var c=e.target.getAttribute('data-cc');if
 var g=c==='granted'?'granted':'denied';gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});dataLayer.push({event:'consent_'+c});b.classList.remove('show');});
 document.querySelectorAll('.cc-open').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open();})});})();
 </script>
+<script>
+(function(){try{var v=sessionStorage.getItem('lotn_lead');if(v===null)return;sessionStorage.removeItem('lotn_lead');window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'lead_form_success',lead_email:v.indexOf('@')>-1?v:''});}catch(x){}})();
+</script>
 </body>
 </html>

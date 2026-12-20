@@ -602,5 +602,8 @@ b.addEventListener('click',function(e){var c=e.target.getAttribute('data-cc');if
 var g=c==='granted'?'granted':'denied';gtag('consent','update',{ad_storage:g,ad_user_data:g,ad_personalization:g,analytics_storage:g});dataLayer.push({event:'consent_'+c});b.classList.remove('show');});
 document.querySelectorAll('.cc-open').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open();})});})();
 </script>
+<script>
+(function(){var f=document.querySelector('form[action*="formsubmit.co"]');if(!f)return;f.addEventListener('submit',function(){try{var e=f.querySelector('input[type=email]');sessionStorage.setItem('lotn_lead',(e&&e.value?e.value.trim().toLowerCase():'')||'1');}catch(x){}});})();
+</script>
 </body>
 </html>
