@@ -409,7 +409,7 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
 .lm-stop.minor text{fill:#a9a092;font-style:italic;text-transform:none;letter-spacing:.06em;font-family:var(--serif)}
 .lm-dot{fill:#efe8dc}
 .lm-ring{fill:none;stroke:#d9c29a;stroke-width:1;vector-effect:non-scaling-stroke;opacity:.7;transform-box:fill-box;transform-origin:center}
-.lmap.go .lm-ring{animation:lmpulse 2.4s ease-out infinite;animation-delay:calc(var(--i) * .25s)}
+@media (prefers-reduced-motion:no-preference){.lmap .lm-stop.on .lm-ring{animation:lmpulse 2.4s ease-out infinite}}
 @keyframes lmpulse{0%{transform:scale(.6);opacity:.8}100%{transform:scale(1.8);opacity:0}}
 .lm-stop{transition:opacity .6s ease}
 .lmap.js .lm-stop{opacity:0}
