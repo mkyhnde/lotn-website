@@ -413,11 +413,12 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
 /*PKNOTE*/.pk .pkg .pk-note{font-size:14px;line-height:1.75;margin:0 0 22px}
 .pk .pkg .pk-note a{color:#e3cfa6;text-decoration:none;border-bottom:1px solid rgba(227,207,166,.5)}
 .pk .pkg .pk-note a:hover{border-bottom-color:#e3cfa6}
-/*ENGFLOW*/#pricing,#preise{scroll-margin-top:80px}
+/*ENGFLOW*/#pricing,#preise{scroll-margin-top:0}
 .s-split .btn.down{margin-top:30px}
 .btn.down span{display:inline-block;margin-left:10px;transition:transform .3s ease}
 .btn.down:hover span{transform:translateY(3px)}
-.fullq .eyebrow{color:#e3cfa6;margin:0 0 14px}
+.pk .crave{text-align:center;margin:56px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.7vw,24px);color:#e3cfa6}
+.pk .crave span{display:block;font-style:normal;font-size:16px;margin-top:6px;opacity:.8}
 </style>
 </head>
 <body>
@@ -565,6 +566,7 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
       </article>
     </div>
     <p class="cta reveal"><a class="btn" href="/de/anfrage/">Individuelles Angebot anfragen</a></p>
+    <p class="crave reveal">Wenn ihr noch mehr wollt<span aria-hidden="true">↓</span></p>
   </div>
 </section>
 
@@ -572,7 +574,6 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
   <div class="photo"><img src="/images/proposal-in-front-of-helicopter-6g5o1vk.webp" alt="Heiratsantrag vor einem Helikopter in Island" loading="lazy"></div>
   <div class="wrap">
     <div class="inner reveal">
-      <p class="eyebrow">Wenn ihr noch mehr wollt</p>
       <h2>Ein Antrag, von dem ihr <em>nie aufhören werdet zu erzählen</em></h2>
       <p>Du. Sie oder er. Ein Helikopter.</p>
       <p>Der Wind, die Stille, die Aussicht, die du nie vergisst.</p>
@@ -760,5 +761,6 @@ maps.forEach(function(m){m.classList.add('js');m.addEventListener('click',functi
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&e.intersectionRatio>=.5){if(!e.target._in){e.target._in=true;run(e.target)}}else if(e.intersectionRatio<.1){e.target._in=false;e.target._tok=(e.target._tok||0)+1;clearTimeout(e.target._lp)}})},{threshold:[0,.1,.5]});maps.forEach(function(m){io.observe(m)})}else maps.forEach(run);
 })();
 </script>
+<script>(function(){document.querySelectorAll('a.btn.down').forEach(function(a){a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(!t)return;ev.preventDefault();function go(b){window.scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:b})}go('smooth');setTimeout(function(){go('auto')},900)})})})();</script>
 </body>
 </html>
