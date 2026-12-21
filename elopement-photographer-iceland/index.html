@@ -465,6 +465,14 @@ p.sx-price,.exp .text p.sx-price,.text p.sx-price{display:inline-block;margin:6p
 .exp .text p.sx-price{display:block;background:none;border:0;padding:0;margin:26px 0 0;font-size:12px;color:#e3cfa6 !important}
 </style>
 <style id="menu-other">nav.main .other-projects{display:none}nav.main.open .other-projects{display:block;margin-top:14px;padding-top:26px;border-top:1px solid rgba(241,236,228,.16);font-size:10px!important;letter-spacing:.26em;text-transform:uppercase;color:#e3cfa6;opacity:.85}/*FBLOG*/@media (min-width:981px){footer .cols{grid-template-columns:2fr 1fr 1.3fr 1fr 1.2fr}}
+/*RELIEF*/.intent .relief{grid-column:1 / span 6;position:relative;padding:clamp(24px,3.2vw,48px)}
+.intent .relief .photo{aspect-ratio:4/5}
+.relief::before{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:-1px -1px 0 rgba(255,255,255,.9),1px 1px 1px rgba(0,0,0,.16),inset 1px 1px 1px rgba(0,0,0,.13),inset -1px -1px 0 rgba(255,255,255,.9)}
+.relief::after{content:"";position:absolute;inset:7px;pointer-events:none;box-shadow:inset 2px 2px 6px rgba(0,0,0,.08),inset -2px -2px 6px rgba(255,255,255,.6)}
+.relief .photo{position:relative;z-index:1;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.intent .k{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.intent h2{margin:0 0 24px}
+@media (max-width:980px){.intent .relief{grid-column:1 / -1}}
 </style>
 </head>
 <body>
@@ -600,10 +608,10 @@ p.sx-price,.exp .text p.sx-price,.text p.sx-price{display:inline-block;margin:6p
 
 <section class="sec intent">
   <div class="wrap split">
-    <figure class="photo reveal" style="margin:0"><img src="/images/icelandelopementphotographer-04298-ra6dyv.webp" alt="Elopement couple on Snæfellsnes Peninsula in Iceland under a rainbow with mountains in the background" loading="lazy"></figure>
+    <div class="relief reveal"><figure class="photo" style="margin:0"><img src="/images/icelandelopementphotographer-04298-ra6dyv.webp" alt="Elopement couple on Snæfellsnes Peninsula in Iceland under a rainbow with mountains in the background" loading="lazy"></figure></div>
     <div class="text reveal">
-      <h2>Designed <em>With Intention</em></h2>
-      <h3>Because Your Elopement Deserves Depth</h3>
+      <p class="k">Designed with intention</p>
+      <h2>Because your elopement <em>deserves depth</em></h2>
       <p>When you choose to elope with us, you’re technically booking photographers…</p>
       <p>but what you’re truly investing in is a <a class="inline" href="/blog/how-to-elope-in-iceland-in-2026-the-complete-legal-planning-guide-from-start-to-ceremony/">carefully curated experience</a>. What you receive goes far beyond images. What you'll also get is:</p>
       <ul>
