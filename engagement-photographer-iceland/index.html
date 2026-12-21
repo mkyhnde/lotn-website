@@ -418,7 +418,9 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
 .btn.down span{display:inline-block;margin-left:10px;transition:transform .3s ease}
 .btn.down:hover span{transform:translateY(3px)}
 .pk .crave{text-align:center;margin:56px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(20px,1.7vw,24px);color:#e3cfa6}
-.pk .crave span{display:block;font-style:normal;font-size:16px;margin-top:6px;opacity:.8}
+.pk .crave a{color:inherit;text-decoration:none;display:inline-block;cursor:pointer}
+.pk .crave a:hover span{transform:translateY(4px)}
+.pk .crave span{transition:transform .3s ease;display:block;font-style:normal;font-size:16px;margin-top:6px;opacity:.8}
 /*HELIQ*/.fullq{align-items:center}
 .fullq h2{margin:0 0 14px;letter-spacing:-.01em}
 .fullq p.sub{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(21px,1.75vw,26px);line-height:1.35;color:#e3cfa6;margin:0 0 30px}
@@ -575,11 +577,11 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
       </article>
     </div>
     <p class="cta reveal"><a class="btn" href="/contact/">Get a custom offer</a></p>
-    <p class="crave reveal">If you crave more<span aria-hidden="true">↓</span></p>
+    <p class="crave reveal"><a href="#helicopter" class="to-c">If you crave more<span aria-hidden="true">↓</span></a></p>
   </div>
 </section>
 
-<section class="fullq">
+<section class="fullq" id="helicopter">
   <div class="photo"><img src="/images/proposal-in-front-of-helicopter-6g5o1vk.webp" alt="Proposal in front of a helicopter in Iceland" loading="lazy"></div>
   <div class="wrap">
     <div class="inner reveal">
@@ -772,5 +774,6 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 })();
 </script>
 <script>(function(){document.querySelectorAll('a.btn.down').forEach(function(a){a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(!t)return;ev.preventDefault();function go(b){window.scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:b})}go('smooth');setTimeout(function(){go('auto')},900)})})})();</script>
+<script>(function(){document.querySelectorAll('a.to-c').forEach(function(a){a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(!t)return;ev.preventDefault();function go(b){var r=t.getBoundingClientRect(),y=r.top+scrollY-Math.max(0,(innerHeight-r.height)/2);window.scrollTo({top:y,behavior:b})}go('smooth');setTimeout(function(){go('auto')},900)})})})();</script>
 </body>
 </html>
