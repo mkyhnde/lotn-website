@@ -290,6 +290,9 @@ nav.main.open{overflow-y:auto;justify-content:safe center;padding:72px 0 40px;ga
 .cc-open{cursor:pointer;border-bottom:1px solid #4a4741}
 
 a.dd-btn,nav.main.open a.dd-btn{cursor:pointer}
+
+.form-err{margin-top:16px;font-size:14px;color:#8a2f2f}
+form button[disabled]{opacity:.6;cursor:wait}
 </style>
 <style>
 .eyebrow{font-family:var(--serif);font-style:italic;font-size:clamp(19px,1.6vw,22px);color:var(--muted)}
@@ -418,11 +421,12 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
       <p class="ps">P.S. You don’t need to have everything figured out before you begin. That’s <a class="inline" href="/about/">what we’re here for</a>!</p>
       <p class="note">Please note: Because we receive many inquiries, we review each application carefully once you apply to ensure it is the perfect fit for both you and us. We believe this thoughtful process allows us to give every couple the attention, energy and experience they truly deserve.</p>
     </div>
-    <form class="reveal" action="https://formsubmit.co/hello@loversofthenorth.is" method="POST">
-      <input type="hidden" name="_subject" value="New inquiry from loversofthenorth.is">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_next" value="https://www.loversofthenorth.is/contact/thanks/">
-      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+    <form class="reveal" id="inq" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="f16bdacd-af00-40d3-94e0-62b7a51d35ac">
+      <input type="hidden" name="subject" value="New inquiry from loversofthenorth.is">
+      <input type="hidden" name="from_name" value="Lovers of the North Website">
+      <input type="hidden" name="redirect" value="https://www.loversofthenorth.is/contact/thanks/">
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></div>
       <div class="field">
         <label for="Names">Your and your partner’s names *</label>
         <input id="Names" type="text" name="Names" required autocomplete="name">
@@ -630,7 +634,11 @@ var g=c==='granted'?'granted':'denied';gtag('consent','update',{ad_storage:g,ad_
 document.querySelectorAll('.cc-open').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open();})});})();
 </script>
 <script>
-(function(){var f=document.querySelector('form[action*="formsubmit.co"]');if(!f)return;f.addEventListener('submit',function(){try{var e=f.querySelector('input[type=email]');sessionStorage.setItem('lotn_lead',(e&&e.value?e.value.trim().toLowerCase():'')||'1');}catch(x){}});})();
+(function(){var f=document.getElementById('inq');if(!f||!window.fetch||!window.FormData)return;var b=f.querySelector('button[type=submit]'),lbl=b.textContent,msg=document.createElement('p');msg.className='form-err';msg.setAttribute('role','alert');msg.hidden=true;b.parentNode.insertBefore(msg,b.nextSibling);
+f.addEventListener('submit',function(ev){ev.preventDefault();if(f.botcheck&&f.botcheck.checked)return;b.disabled=true;b.textContent='Sending …';msg.hidden=true;
+try{var e=f.querySelector('input[type=email]');sessionStorage.setItem('lotn_lead',(e&&e.value?e.value.trim().toLowerCase():'')||'1');}catch(x){}
+var d=new FormData(f);d.delete('redirect');
+fetch(f.action,{method:'POST',headers:{Accept:'application/json'},body:d}).then(function(r){return r.json().then(function(j){if(!r.ok||!j.success)throw new Error(j.message||r.status);window.location.href='https://www.loversofthenorth.is/contact/thanks/';})}).catch(function(){try{sessionStorage.removeItem('lotn_lead')}catch(x){}b.disabled=false;b.textContent=lbl;msg.textContent='Sorry, something went wrong. Please try again or write to us at hello@loversofthenorth.is.';msg.hidden=false;});});})();
 </script>
 <script>
 (function(){var K='lotn_langpos';function secs(){return Array.prototype.slice.call(document.querySelectorAll('body > section, body > main > section, body > footer'));}
