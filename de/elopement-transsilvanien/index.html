@@ -22,7 +22,7 @@ try{if(localStorage.getItem('lotn_consent')==='granted'){gtag('consent','update'
 <meta property="og:title" content="Heiraten in Transsilvanien | Lovers of the North">
 <meta property="og:description" content="Elopements in Transsilvanien mit Lovers of the North. Jetzt buchbar für 2027, 2028 und 2029.">
 <meta property="og:url" content="https://www.loversofthenorth.is/de/elopement-transsilvanien/">
-<meta property="og:image" content="https://images.unsplash.com/photo-1700589448574-959c56eceb4c?w=1200&h=630&fit=crop&q=80&fm=jpg">
+<meta property="og:image" content="https://www.loversofthenorth.is/images/transylvania-elopement-share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -263,7 +263,8 @@ nav.main.open .close-menu{display:block;position:absolute;top:24px;right:var(--p
 @media (max-width:640px){.topline .wrap > span:last-child > span:first-child{display:none}.topline .lang{border-left:0;padding-left:0}}
 
 .hero.ty{background:var(--night)}
-.hero.ty .photo img{object-position:50% 40%}
+.hero.ty::before{background:linear-gradient(to bottom,rgba(15,14,12,.35) 0%,rgba(15,14,12,0) 26%,rgba(15,14,12,0) 50%,rgba(15,14,12,.55) 100%),linear-gradient(to right,rgba(15,14,12,.35) 0%,rgba(15,14,12,0) 55%)}
+.hero.ty .photo video{width:100%;height:100%;object-fit:cover;object-position:46% 50%;display:block}
 .hero.ty .sub{margin:22px 0 34px}
 
 /*NAVBP*/@media (max-width:1180px){
@@ -454,7 +455,8 @@ nav.main > a,.dd-btn{transition:opacity .3s,color .35s}
 </header>
 
 <section class="hero sx ty">
-  <div class="photo"><img src="https://images.unsplash.com/photo-1700589448574-959c56eceb4c?w=2400&q=75&auto=format&fit=crop" srcset="https://images.unsplash.com/photo-1700589448574-959c56eceb4c?w=900&q=70&auto=format&fit=crop 900w, https://images.unsplash.com/photo-1700589448574-959c56eceb4c?w=1600&q=75&auto=format&fit=crop 1600w, https://images.unsplash.com/photo-1700589448574-959c56eceb4c?w=2400&q=75&auto=format&fit=crop 2400w" sizes="100vw" alt="Herbstwälder vor den Karpaten in Transsilvanien" fetchpriority="high"></div>
+  <div class="photo"><video class="hv" autoplay muted loop playsinline preload="auto" poster="/images/transylvania-elopement-drone.webp" role="img" aria-label="Drohnenaufnahme eines Brautpaares auf einer herbstlichen Wiese mit alten Eichen in Transsilvanien"><source src="/videos/transylvania-elopement-drone-mobile.mp4" type="video/mp4" media="(max-width:760px)"><source src="/videos/transylvania-elopement-drone.mp4" type="video/mp4"></video></div>
+  <script>(function(){var v=document.querySelector('.hv');if(matchMedia('(prefers-reduced-motion:reduce)').matches){v.removeAttribute('autoplay');v.pause()}})()</script>
   <div class="wrap">
     <p class="intro-line">Elopements in Transsilvanien</p>
     <h1>Heiraten in <em>Transsilvanien</em></h1>
