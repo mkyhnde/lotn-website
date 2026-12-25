@@ -426,6 +426,16 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
 .rt-map img.rt-inset{width:38%!important;aspect-ratio:4/5!important;right:auto!important;left:-34px!important;bottom:-44px!important;border:6px solid #f6f3ee!important;box-shadow:0 24px 60px rgba(0,0,0,.45),0 4px 14px rgba(0,0,0,.25)!important}
 @media (max-width:980px){.rt-map img.rt-inset{width:38%!important;left:-6px!important;bottom:-24px!important;border-width:5px!important}#iceland .split{padding-bottom:24px}#iceland .rt-map{margin-bottom:44px}}
 </style>
+<style id="logo-css">
+:root{--lm:58px;--lg:16px}
+header.site .brand{display:flex;align-items:center;gap:var(--lg)}
+header.site .brand img{display:block;width:var(--lm);height:auto;flex:none}
+header.site .topline .wrap>.label:first-child{padding-left:calc(var(--lm) + var(--lg))}
+footer .flogo{display:block;width:140px;height:auto}
+@media (min-width:1181px) and (max-width:1420px){:root{--lm:48px;--lg:12px}nav.main{gap:22px}nav.main a,.dd-btn{letter-spacing:.14em}.dd-btn{gap:7px}}
+@media (min-width:1181px) and (max-width:1280px){nav.main{gap:20px}nav.main a,.dd-btn{letter-spacing:.13em}nav.main a.inquire{padding:11px 14px}}
+@media (max-width:640px){:root{--lm:46px;--lg:12px}}
+</style>
 </head>
 <body class="rt-page">
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8JGGSN9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -438,7 +448,7 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
     </div>
   </div>
   <div class="wrap bar">
-    <a href="/" class="brand">Lovers of the North<small>Iceland &amp; Transylvania</small></a>
+    <a href="/" class="brand"><img src="/images/logo-symbol.webp" alt="" width="210" height="156"><span>Lovers of the North<small>Iceland &amp; Transylvania</small></span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menu</button>
     <nav class="main" id="mainnav" aria-label="Main">
       <button class="close-menu" aria-label="Close menu">Close</button>
@@ -511,7 +521,7 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
   <div class="wrap">
     <div class="cols">
       <div>
-        <div class="brand">Lovers of the North</div>
+        <img class="flogo" src="/images/logo-light.webp" alt="Lovers of the North" width="440" height="600" loading="lazy">
         <p style="margin-top:16px;max-width:32ch">Full service elopement planner and photographer duo, based in Iceland.</p>
       </div>
       <div>

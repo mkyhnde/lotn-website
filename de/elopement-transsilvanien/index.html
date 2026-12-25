@@ -394,6 +394,16 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
 </style>
 <style id="menu-other">nav.main .other-projects{display:none}nav.main.open .other-projects{display:block;margin-top:14px;padding-top:26px;border-top:1px solid rgba(241,236,228,.16);font-size:10px!important;letter-spacing:.26em;text-transform:uppercase;color:#e3cfa6;opacity:.85}/*FBLOG*/@media (min-width:981px){footer .cols{grid-template-columns:2fr 1fr 1.3fr 1fr 1.2fr}}
 </style>
+<style id="logo-css">
+:root{--lm:58px;--lg:16px}
+header.site .brand{display:flex;align-items:center;gap:var(--lg)}
+header.site .brand img{display:block;width:var(--lm);height:auto;flex:none}
+header.site .topline .wrap>.label:first-child{padding-left:calc(var(--lm) + var(--lg))}
+footer .flogo{display:block;width:140px;height:auto}
+@media (min-width:1181px) and (max-width:1420px){:root{--lm:48px;--lg:12px}nav.main{gap:22px}nav.main a,.dd-btn{letter-spacing:.14em}.dd-btn{gap:7px}}
+@media (min-width:1181px) and (max-width:1280px){nav.main{gap:20px}nav.main a,.dd-btn{letter-spacing:.13em}nav.main a.inquire{padding:11px 14px}}
+@media (max-width:640px){:root{--lm:46px;--lg:12px}}
+</style>
 </head>
 <body>
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T8JGGSN9" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -406,7 +416,7 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
     </div>
   </div>
   <div class="wrap bar">
-    <a href="/de/" class="brand">Lovers of the North<small>Island &amp; Transsilvanien</small></a>
+    <a href="/de/" class="brand"><img src="/images/logo-symbol.webp" alt="" width="210" height="156"><span>Lovers of the North<small>Island &amp; Transsilvanien</small></span></a>
     <button class="menu-btn" aria-expanded="false" aria-controls="mainnav">Menü</button>
     <nav class="main" id="mainnav" aria-label="Hauptmenü">
       <button class="close-menu" aria-label="Menü schließen">Schließen</button>
@@ -449,7 +459,7 @@ footer,.why,.vidsec,.dark,.incl,.film,.always{background-color:var(--night);back
   <div class="wrap">
     <div class="cols">
       <div>
-        <div class="brand">Lovers of the North</div>
+        <img class="flogo" src="/images/logo-light.webp" alt="Lovers of the North" width="440" height="600" loading="lazy">
         <p style="margin-top:16px;max-width:32ch">Elopement Planer und Fotografen aus einer Hand, mit Sitz in Island.</p>
       </div>
       <div>
