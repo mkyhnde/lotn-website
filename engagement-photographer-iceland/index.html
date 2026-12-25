@@ -466,7 +466,19 @@ footer .flogo{display:block;width:140px;height:auto}
 .stories img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
 .stories h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1.2;margin:0 0 14px}
 .stories p{margin:0}
+.stories .rv{display:inline-block;margin-top:18px;border-bottom:1px solid currentColor;transition:opacity .3s}
+.stories .rv:hover{opacity:.6}
+.stories .more{text-align:center;margin-top:clamp(48px,6vw,84px)}
 @media (max-width:760px){.stories .st,.stories .st:nth-of-type(odd){grid-template-columns:1fr}.stories .st:nth-of-type(odd) img{order:0}}
+</style>
+<style id="nav-css">
+header.site::before{bottom:-20px;background:none;border-bottom:0;pointer-events:none;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+header.site.on-light,header.site.nav-top.on-light{color:var(--ink)}
+header.site.on-light .topline .wrap,header.site.on-light:not(.nav-top) .topline .wrap{border-bottom-color:rgba(22,21,19,.14)}
+.topline .wrap > *,header.site .brand,.menu-btn{transition:color .35s}
+nav.main > a,.dd-btn{transition:opacity .3s,color .35s}
+.topline .t-dark,header.site .brand.t-dark,.menu-btn.t-dark,nav.main:not(.open) > .t-dark{color:var(--ink)}
+.topline .t-light,header.site .brand.t-light,.menu-btn.t-light,nav.main:not(.open) > .t-light{color:#f6f2eb;text-shadow:0 1px 14px rgba(0,0,0,.35)}
 </style>
 </head>
 <body>
@@ -689,16 +701,17 @@ footer .flogo{display:block;width:140px;height:auto}
     <div class="head reveal"><h2>Real proposals <em>in Iceland</em></h2></div>
     <article class="st reveal">
       <img src="/images/couple-above-waterfall-after-proposal.webp" alt="Couple walking hand in hand above a waterfall in Iceland after their proposal" width="1600" height="1200" loading="lazy">
-      <div><h3>A secret setup by the waterfall</h3><p>This proposal began with a very clear vision. Andreea visited the place the day before to see where the sun would stand and they adjusted the time. She also collected some of the decorations from the hotel in secret. When the two of them arrived, everything was ready.</p></div>
+      <div><h3>A secret setup by the waterfall</h3><p>This proposal began with a very clear vision. Andreea visited the place the day before to see where the sun would stand and they adjusted the time. She also collected some of the decorations from the hotel in secret. When the two of them arrived, everything was ready.</p><a class="rv" href="https://maps.app.goo.gl/gLuqKg9yGjYnxrGw9" target="_blank" rel="noopener">Read their review on Google</a></div>
     </article>
     <article class="st reveal">
       <img src="/images/secret-proposal-snow-waterfall-m4n3wdd.webp" alt="Surprise proposal in the first snow beside a waterfall in Iceland" width="1200" height="801" loading="lazy">
-      <div><h3>The first snow of the trip</h3><p>He chose us because of our own love story and planned everything in secret. Then the weather turned and he made the brave decision to wait for another day. That day brought the first snowfall of their whole trip. The proposal was a complete surprise. On Christmas Day their full gallery was waiting for them.</p></div>
+      <div><h3>The first snow of the trip</h3><p>He chose us because of our own love story and planned everything in secret. Then the weather turned and he made the brave decision to wait for another day. That day brought the first snowfall of their whole trip. The proposal was a complete surprise. On Christmas Day their full gallery was waiting for them.</p><a class="rv" href="https://maps.app.goo.gl/DksXgzNitGU81TPVA" target="_blank" rel="noopener">Read their review on Google</a></div>
     </article>
     <article class="st reveal">
       <img src="/images/proposal-thorufoss-waterfall-snow-iceland.webp" alt="Surprise proposal on a snowy cliff beside Thorufoss waterfall in Iceland" width="1600" height="1067" loading="lazy">
-      <div><h3>Freezing rain and a yes at Thorufoss</h3><p>Andreea was at Thorufoss early, ready before they arrived. She documented the surprise and then they all stayed out together for another hour in freezing rain and snow. The weather is part of their story now.</p></div>
+      <div><h3>Freezing rain and a yes at Thorufoss</h3><p>Andreea was at Thorufoss early, ready before they arrived. She documented the surprise and then they all stayed out together for another hour in freezing rain and snow. The weather is part of their story now.</p><a class="rv" href="https://maps.app.goo.gl/igGkeMGoHeoAUwNc8" target="_blank" rel="noopener">Read their review on Google</a></div>
     </article>
+    <p class="more reveal"><a class="btn" href="https://www.google.com/maps/place/LOVERS+OF+THE+NORTH/data=!4m8!3m7!1s0x7fc8707b9df2fa7:0x60aee946c6cb75bf!8m2!3d64.3039544!4d-21.5543082!9m1!1b1!16s%2Fg%2F11x12nd_xw" target="_blank" rel="noopener">Read more from our clients</a></p>
   </div>
 </section>
 
@@ -890,5 +903,40 @@ if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es
 </script>
 <script>(function(){document.querySelectorAll('a.btn.down').forEach(function(a){a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(!t)return;ev.preventDefault();function go(b){window.scrollTo({top:t.getBoundingClientRect().top+scrollY,behavior:b})}go('smooth');setTimeout(function(){go('auto')},900)})})})();</script>
 <script>(function(){document.querySelectorAll('a.to-c').forEach(function(a){a.addEventListener('click',function(ev){var t=document.querySelector(a.getAttribute('href'));if(!t)return;ev.preventDefault();function go(b){var r=t.getBoundingClientRect(),y=r.top+scrollY-Math.max(0,(innerHeight-r.height)/2);window.scrollTo({top:y,behavior:b})}go('smooth');setTimeout(function(){go('auto')},900)})})})();</script>
+<script>
+/* Transparent menu: every part of it turns dark over light areas and light over dark areas or photos */
+(function(){
+  var h=document.querySelector('header.site'),nav=document.getElementById('mainnav'),tk=false,cache=new WeakMap();if(!h||!document.elementsFromPoint)return;
+  var parts=[].slice.call(h.querySelectorAll('.topline .wrap > *,.brand,.menu-btn')).concat(nav?[].slice.call(nav.children):[]);
+  function lum(r,g,b){return (r*299+g*587+b*114)/1000}
+  function photo(im,x,y){
+    var nw=im.naturalWidth,nh=im.naturalHeight;if(!im.complete||!nw)return null;
+    var c=cache.get(im);
+    if(!c){try{var cv=document.createElement('canvas');cv.width=cv.height=32;var g=cv.getContext('2d');g.drawImage(im,0,0,32,32);c=g.getImageData(0,0,32,32).data}catch(e){c=[]}cache.set(im,c)}
+    if(!c.length)return null;
+    var r=im.getBoundingClientRect(),s=Math.max(r.width/nw,r.height/nh),
+      u=((x-r.left)+(nw*s-r.width)/2)/(nw*s),v=((y-r.top)+(nh*s-r.height)/2)/(nh*s),
+      i=(Math.min(31,Math.max(0,Math.floor(v*32)))*32+Math.min(31,Math.max(0,Math.floor(u*32))))*4;
+    return lum(c[i],c[i+1],c[i+2])}
+  function at(x,y){
+    var e=document.elementsFromPoint(x,y);
+    for(var i=0;i<e.length;i++){var n=e[i];
+      if(h.contains(n))continue;
+      if(n.closest('.hero,.fullq')||n.tagName==='VIDEO')return 0;
+      if(n.tagName==='IMG'){var p=photo(n,x,y);if(p!==null)return p}
+      var c=(getComputedStyle(n).backgroundColor.match(/[\d.]+/g)||[]).map(Number);
+      if(c.length>2&&(c.length<4||c[3]>.5))return lum(c[0],c[1],c[2])}
+    return 255}
+  function tone(){tk=false;
+    if(nav&&nav.classList.contains('open')||h.classList.contains('nav-hidden'))return;
+    var off=h.getBoundingClientRect().top;
+    h.classList.toggle('on-light',at(innerWidth/2,h.offsetHeight/2)>125);
+    parts.forEach(function(p){var r=p.getBoundingClientRect();if(!r.width)return;
+      var y=r.top-off+r.height/2,m=(at(r.left+r.width*.15,y)+at(r.left+r.width*.5,y)+at(r.left+r.width*.85,y))/3,l=m>125;
+      p.classList.toggle('t-dark',l);p.classList.toggle('t-light',!l)})}
+  function q(){if(!tk){tk=true;requestAnimationFrame(tone)}}
+  addEventListener('scroll',q,{passive:true});addEventListener('resize',q);addEventListener('load',q);h.addEventListener('transitionend',function(e){if(e.target===h)q()});tone();
+})();
+</script>
 </body>
 </html>
